@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>手帳 · 個人行事曆</title>
+  <title>燕麥手帳 · 行事曆與心情日記</title>
   <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 載入 Noto Sans TC 與 Inter 字體 -->
@@ -17,15 +17,15 @@
         extend: {
           colors: {
             oat: {
-              bg: '#F6F2EB',
+              bg: '#F6F1EA',
               card: '#FFFDF9',
-              border: '#E5DDD0',
-              secondary: '#EFE9DD',
-              primary: '#A48464',
-              primaryHover: '#85684C',
-              primaryLight: '#EAE0D2',
-              text: '#3D342B',
-              muted: '#8A7D6F',
+              border: '#E7DDD0',
+              secondary: '#EFE8DC',
+              primary: '#8C6A4A',
+              primaryHover: '#735539',
+              primaryLight: '#EAE0D3',
+              text: '#3D3127',
+              muted: '#8A7C6E',
               noteDot: '#B8AEA1',
             },
             cat: {
@@ -39,8 +39,8 @@
             sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
-            oat: '0 4px 16px -4px rgba(61, 52, 43, 0.06), 0 1px 3px rgba(61, 52, 43, 0.04)',
-            oatLg: '0 12px 32px -8px rgba(61, 52, 43, 0.12)',
+            oat: '0 4px 16px -4px rgba(61, 49, 39, 0.06), 0 1px 3px rgba(61, 49, 39, 0.04)',
+            oatLg: '0 14px 36px -8px rgba(61, 49, 39, 0.14)',
           }
         }
       }
@@ -48,44 +48,32 @@
   </script>
 
   <style>
-    /* 基礎手帳樣式與滾動條美化 */
     body {
-      background-color: #F6F2EB;
-      color: #3D342B;
+      background-color: #F6F1EA;
+      color: #3D3127;
       font-family: "Noto Sans TC", Inter, system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
 
-    /* 手機底部導覽列安全區域留白 */
     .pb-safe-nav {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(5.8rem + env(safe-area-inset-bottom, 0px));
     }
     .bottom-nav-safe {
       padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
     }
 
     /* 柔細捲軸 */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #DFD5C5;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #C7B9A3;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #DFD4C4; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C7B8A2; }
 
-    /* 自訂打勾方塊動畫 */
+    /* 自訂燕麥打勾方塊 */
     .oat-checkbox {
       appearance: none;
-      width: 1.25rem;
-      height: 1.25rem;
+      width: 1.2rem;
+      height: 1.2rem;
       border: 2px solid #CBBBA6;
       border-radius: 6px;
       background-color: #FFFDF9;
@@ -97,25 +85,75 @@
       flex-shrink: 0;
     }
     .oat-checkbox:checked {
-      background-color: #A48464;
-      border-color: #A48464;
+      background-color: #8C6A4A;
+      border-color: #8C6A4A;
     }
     .oat-checkbox:checked::after {
       content: '';
-      width: 5px;
-      height: 9px;
+      width: 4.5px;
+      height: 8.5px;
       border: solid #FFFDF9;
       border-width: 0 2px 2px 0;
       transform: rotate(45deg) translate(-1px, -1px);
     }
 
-    /* Toast 淡入動畫 */
+    /* 日記卡片天氣氛圍漸層 */
+    .weather-theme-default {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FFFDF9 100%);
+      border-color: #E7DDD0;
+    }
+    .weather-theme-sunny {
+      background: linear-gradient(180deg, rgba(232, 168, 137, 0.22) 0%, #FFFDF9 26%);
+      border-color: #E8A889;
+    }
+    .weather-theme-partly {
+      background: linear-gradient(180deg, rgba(235, 200, 158, 0.24) 0%, #FFFDF9 26%);
+      border-color: #EBC89E;
+    }
+    .weather-theme-cloudy {
+      background: linear-gradient(180deg, rgba(243, 227, 195, 0.28) 0%, #FFFDF9 26%);
+      border-color: #DFC89B;
+    }
+    .weather-theme-rainy {
+      background: linear-gradient(180deg, rgba(215, 220, 226, 0.35) 0%, #FFFDF9 26%);
+      border-color: #BCC5D0;
+    }
+    .weather-theme-storm {
+      background: linear-gradient(180deg, rgba(201, 106, 99, 0.16) 0%, #FFFDF9 26%);
+      border-color: #D49A95;
+    }
+
+    /* Toast 動畫 */
     @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, 12px); }
+      from { opacity: 0; transform: translate(-50%, 14px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
     .toast-animate {
-      animation: toastIn 0.22s ease-out forwards;
+      animation: toastIn 0.24s ease-out forwards;
+    }
+
+    /* 存檔小彩蛋：飄落暖陽星點動畫 */
+    @keyframes fallSparkle {
+      0% { transform: translateY(-10px) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+    .sparkle-particle {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 60;
+      animation: fallSparkle linear forwards;
+    }
+
+    /* 扭蛋機微晃動 */
+    @keyframes gachaShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+    .gacha-shaking {
+      animation: gachaShake 0.25s ease-in-out 2;
     }
   </style>
 </head>
@@ -123,47 +161,40 @@
 
   <!-- ==================== 電腦版左側固定側欄 ==================== -->
   <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 md:fixed md:inset-y-0 bg-oat-card border-r border-oat-border p-5 z-20">
-    <!-- 品牌標題 -->
-    <div class="flex items-center gap-3 px-2 mb-8">
-      <div class="w-10 h-10 rounded-2xl bg-oat-primaryLight flex items-center justify-center text-xl shadow-sm">
-        🌾
-      </div>
+    <div class="flex items-center gap-3 px-2 mb-7">
+      <div class="w-10 h-10 rounded-2xl bg-oat-primaryLight flex items-center justify-center text-xl shadow-sm">🌾</div>
       <div>
-        <h1 class="text-lg font-bold tracking-tight text-oat-text">手帳</h1>
-        <p class="text-xs text-oat-muted">個人行事曆 · 待辦 · 筆記</p>
+        <h1 class="text-lg font-bold tracking-tight text-oat-text">燕麥手帳</h1>
+        <p class="text-xs text-oat-muted">行事曆 · 待辦 · 心情日記</p>
       </div>
     </div>
 
-    <!-- 側欄導覽選單 -->
     <nav class="flex-1 space-y-1.5" id="desktopNav">
       <button onclick="switchTab('today')" data-tab="today" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all">
-        <span class="text-lg">☀️</span>
-        <span>今日總覽</span>
+        <span class="text-lg">☀️</span><span>今日總覽</span>
       </button>
       <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all">
-        <span class="text-lg">📅</span>
-        <span>互動月曆</span>
+        <span class="text-lg">📅</span><span>互動月曆</span>
       </button>
       <button onclick="switchTab('inbox')" data-tab="inbox" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all">
-        <div class="flex items-center gap-3">
-          <span class="text-lg">📥</span>
-          <span>待辦箱</span>
-        </div>
+        <div class="flex items-center gap-3"><span class="text-lg">📥</span><span>待辦箱</span></div>
         <span id="desktopInboxBadge" class="hidden text-xs px-2 py-0.5 rounded-full bg-oat-secondary text-oat-muted font-semibold">0</span>
       </button>
       <button onclick="switchTab('notes')" data-tab="notes" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition-all">
-        <span class="text-lg">📝</span>
-        <span>獨立筆記本</span>
+        <span class="text-lg">📝</span><span>獨立筆記本</span>
+      </button>
+      <button onclick="switchTab('diary')" data-tab="diary" class="nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all">
+        <div class="flex items-center gap-3"><span class="text-lg">🔐</span><span>私密日記</span></div>
+        <span id="desktopDiaryLockBadge" class="text-xs text-oat-muted">🔒</span>
       </button>
     </nav>
 
-    <!-- 側欄底部雲端同步區塊 -->
     <div class="pt-4 border-t border-oat-border mt-4">
       <button onclick="openSyncModal()" class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl bg-oat-secondary hover:bg-oat-primaryLight transition-colors text-left">
         <div class="min-w-0">
           <div class="text-xs font-semibold text-oat-text flex items-center gap-1.5">
-            <span>☁️</span>
-            <span>雲端同步與備份</span>
+            <span id="desktopSyncDot" class="w-2 h-2 rounded-full bg-oat-muted"></span>
+            <span>☁️ 雲端同步與備份</span>
           </div>
           <div id="desktopSyncStatus" class="text-[11px] text-oat-muted truncate mt-0.5">本機模式</div>
         </div>
@@ -173,72 +204,89 @@
   </aside>
 
   <!-- ==================== 手機版頂部工具列 ==================== -->
-  <header class="md:hidden sticky top-0 z-20 bg-oat-bg/90 backdrop-blur-md border-b border-oat-border/80 px-4 py-3 flex items-center justify-between">
+  <header class="md:hidden sticky top-0 z-20 bg-oat-bg/92 backdrop-blur-md border-b border-oat-border/80 px-4 py-3 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
       <div class="w-8 h-8 rounded-xl bg-oat-primaryLight flex items-center justify-center text-base">🌾</div>
-      <span class="font-bold text-base text-oat-text tracking-tight">手帳</span>
+      <span class="font-bold text-base text-oat-text tracking-tight">燕麥手帳</span>
     </div>
     <button onclick="openSyncModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-oat-card border border-oat-border text-xs font-medium text-oat-text shadow-sm active:scale-95 transition-transform">
+      <span id="mobileSyncDot" class="w-2 h-2 rounded-full bg-oat-muted"></span>
       <span>☁️</span>
-      <span id="mobileSyncStatus" class="max-w-[115px] truncate">本機模式</span>
+      <span id="mobileSyncStatus" class="max-w-[105px] truncate">本機模式</span>
     </button>
   </header>
 
   <!-- ==================== 主內容區域 ==================== -->
   <main class="flex-1 md:ml-64 lg:ml-72 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-8 pb-safe-nav md:pb-10">
 
-    <!-- 1. 今日總覽分頁 -->
+    <!-- ==================== 1. 今日總覽 (Today) ==================== -->
     <section id="tab-today" class="tab-section space-y-6">
-      <!-- 今日標頭卡片 -->
-      <div class="bg-oat-card border border-oat-border rounded-2xl p-5 sm:p-6 shadow-oat flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <p id="todayWeekday" class="text-xs font-semibold tracking-wider text-oat-primary uppercase mb-1">星期六</p>
-          <h2 id="todayDateTitle" class="text-2xl sm:text-3xl font-bold text-oat-text">2026 年 12 月 26 日</h2>
-          <p class="text-sm text-oat-muted mt-1">慢慢來，把今天重要的事一件件完成就好。</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="flex-1 sm:flex-none bg-oat-secondary rounded-2xl px-4 py-3 text-center min-w-[92px]">
-            <div id="todayEventCount" class="text-xl font-bold text-oat-text">0</div>
-            <div class="text-xs text-oat-muted mt-0.5">今日行程</div>
+      <!-- 頂部今日概況 + 今日心情小卡 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 bg-oat-card border border-oat-border rounded-2xl p-5 sm:p-6 shadow-oat flex flex-col justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <p id="todayWeekday" class="text-xs font-semibold tracking-wider text-oat-primary mb-1">星期六</p>
+              <h2 id="todayDateTitle" class="text-2xl sm:text-3xl font-bold text-oat-text">2026 年 12 月 26 日</h2>
+              <p class="text-sm text-oat-muted mt-1">慢慢來，把今天重要的事一件件完成就好。</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <div class="bg-oat-secondary rounded-2xl px-4 py-2.5 text-center min-w-[82px]">
+                <div id="todayEventCount" class="text-lg font-bold text-oat-text">0</div>
+                <div class="text-[11px] text-oat-muted">今日行程</div>
+              </div>
+              <div class="bg-oat-primaryLight/75 rounded-2xl px-4 py-2.5 text-center min-w-[82px]">
+                <div id="todayTodoPendingCount" class="text-lg font-bold text-oat-primaryHover">0</div>
+                <div class="text-[11px] text-oat-muted">未完成待辦</div>
+              </div>
+            </div>
           </div>
-          <div class="flex-1 sm:flex-none bg-oat-primaryLight/70 rounded-2xl px-4 py-3 text-center min-w-[92px]">
-            <div id="todayTodoPendingCount" class="text-xl font-bold text-oat-primaryHover">0</div>
-            <div class="text-xs text-oat-muted mt-0.5">未完成待辦</div>
+          <!-- 今日待辦進度條 -->
+          <div>
+            <div class="flex items-center justify-between text-xs text-oat-muted mb-1.5">
+              <span>今日待辦完成度</span>
+              <span id="todayProgressText" class="font-semibold text-oat-primary">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-oat-secondary overflow-hidden">
+              <div id="todayProgressBar" class="h-full rounded-full bg-oat-primary transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 今日心情小卡（不外洩私密日記內文） -->
+        <div onclick="goToDiaryDate(getTodayStr())" class="lg:col-span-4 bg-oat-card border border-oat-border hover:border-oat-primary/60 rounded-2xl p-5 shadow-oat cursor-pointer transition-all flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-oat-muted tracking-wide">今日心情小卡</span>
+            <span class="text-xs text-oat-primary font-medium">前往日記 →</span>
+          </div>
+          <div id="todayMoodCardBody" class="my-3 flex items-center gap-3.5">
+            <!-- 動態渲染 -->
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-oat-muted pt-2 border-t border-oat-border/60">
+            <span>🔒 私密內容已受密碼保護</span>
+            <span id="todayStreakMini" class="font-semibold text-oat-primary">🔥 連續 0 天</span>
           </div>
         </div>
       </div>
 
-      <!-- 今日行程 + 今日待辦 雙欄 -->
+      <!-- 今日行程 + 今日待辦 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- 今日行程 -->
         <div class="bg-oat-card border border-oat-border rounded-2xl p-5 shadow-oat flex flex-col">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-base font-bold text-oat-text flex items-center gap-2">
-              <span>🕒</span>
-              <span>今日行程</span>
-            </h3>
-            <button onclick="openEventModal(getTodayStr())" class="px-3 py-1.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-xs font-medium transition-colors">
-              ＋ 新增行程
-            </button>
+            <h3 class="text-base font-bold text-oat-text flex items-center gap-2"><span>🕒</span><span>今日行程</span></h3>
+            <button onclick="openEventModal(getTodayStr())" class="px-3 py-1.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-xs font-medium transition-colors">＋ 新增行程</button>
           </div>
           <div id="todayEventsList" class="space-y-2.5 flex-1"></div>
         </div>
 
-        <!-- 今日待辦 -->
         <div class="bg-oat-card border border-oat-border rounded-2xl p-5 shadow-oat flex flex-col">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-base font-bold text-oat-text flex items-center gap-2">
-              <span>✅</span>
-              <span>今日待辦</span>
-            </h3>
+            <h3 class="text-base font-bold text-oat-text flex items-center gap-2"><span>✅</span><span>今日待辦</span></h3>
             <span class="text-xs text-oat-muted">未完成可一鍵順延明天</span>
           </div>
-          <!-- 快速新增待辦 -->
           <form onsubmit="handleQuickAddTodo(event, getTodayStr(), 'todayTodoInput')" class="flex gap-2 mb-4">
             <input id="todayTodoInput" type="text" placeholder="輸入今日待辦事項..." class="flex-1 bg-oat-bg border border-oat-border rounded-xl px-3.5 py-2.5 text-sm text-oat-text placeholder:text-oat-muted/70 focus:outline-none focus:border-oat-primary" />
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors shrink-0">
-              新增
-            </button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors shrink-0">新增</button>
           </form>
           <div id="todayTodosList" class="space-y-2 flex-1"></div>
         </div>
@@ -247,30 +295,39 @@
       <!-- 釘選筆記 -->
       <div class="bg-oat-card border border-oat-border rounded-2xl p-5 shadow-oat">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-base font-bold text-oat-text flex items-center gap-2">
-            <span>📌</span>
-            <span>釘選筆記</span>
-          </h3>
-          <button onclick="switchTab('notes')" class="text-xs font-medium text-oat-primary hover:text-oat-primaryHover">
-            前往筆記本 →
-          </button>
+          <h3 class="text-base font-bold text-oat-text flex items-center gap-2"><span>📌</span><span>釘選筆記</span></h3>
+          <button onclick="switchTab('notes')" class="text-xs font-medium text-oat-primary hover:text-oat-primaryHover">前往筆記本 →</button>
         </div>
         <div id="todayPinnedNotes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
       </div>
     </section>
 
-    <!-- 2. 互動月曆分頁 -->
+    <!-- ==================== 2. 互動月曆 (Calendar + Mood Pixels) ==================== -->
     <section id="tab-calendar" class="tab-section hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- 左側：月曆卡片 -->
+        <!-- 左側：Mood Pixels 月曆卡片 -->
         <div class="lg:col-span-7 bg-oat-card border border-oat-border rounded-2xl p-4 sm:p-6 shadow-oat">
-          <!-- 月份切換列 -->
-          <div class="flex items-center justify-between mb-5">
-            <h2 id="calendarMonthTitle" class="text-lg sm:text-xl font-bold text-oat-text">2026 年 12 月</h2>
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 id="calendarMonthTitle" class="text-lg sm:text-xl font-bold text-oat-text">2026 年 12 月</h2>
+              <p class="text-[11px] text-oat-muted mt-0.5">Mood Pixels 心情色彩月曆 · 每天打卡拼出專屬色塊畫</p>
+            </div>
             <div class="flex items-center gap-1.5">
               <button onclick="changeMonth(-1)" class="w-9 h-9 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-text flex items-center justify-center transition-colors" aria-label="上個月">‹</button>
               <button onclick="goToTodayCalendar()" class="px-3 h-9 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-xs font-semibold text-oat-text transition-colors">今天</button>
               <button onclick="changeMonth(1)" class="w-9 h-9 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-text flex items-center justify-center transition-colors" aria-label="下個月">›</button>
+            </div>
+          </div>
+
+          <!-- 1～5 分色階圖例 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-3 py-2 rounded-xl bg-oat-bg border border-oat-border/70 text-[11px] text-oat-muted">
+            <span class="font-semibold text-oat-text">心情色階</span>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm border border-black/5" style="background:#D7DCE2"></span>1分</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm border border-black/5" style="background:#E5D9CC"></span>2分</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm border border-black/5" style="background:#F3E3C3"></span>3分</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm border border-black/5" style="background:#EBC89E"></span>4分</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm border border-black/5" style="background:#E8A889"></span>5分</span>
             </div>
           </div>
 
@@ -286,10 +343,10 @@
           </div>
 
           <!-- 日期格網 -->
-          <div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
 
-          <!-- 圖例說明 -->
-          <div class="mt-5 pt-4 border-t border-oat-border flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-oat-muted">
+          <!-- 底部圓點圖例 -->
+          <div class="mt-4 pt-3.5 border-t border-oat-border flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-oat-muted">
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cat-work"></span>工作</span>
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cat-study"></span>讀書</span>
             <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cat-life"></span>生活</span>
@@ -301,116 +358,247 @@
 
         <!-- 右側：選取日期的專屬畫面 -->
         <div class="lg:col-span-5 space-y-4">
-          <!-- 日期標題 -->
-          <div class="bg-oat-card border border-oat-border rounded-2xl p-4 sm:p-5 shadow-oat flex items-center justify-between">
-            <div>
-              <p id="selectedDateWeekday" class="text-xs font-semibold text-oat-primary">星期六</p>
-              <h3 id="selectedDateTitle" class="text-lg font-bold text-oat-text">2026 年 12 月 26 日</h3>
+          <div class="bg-oat-card border border-oat-border rounded-2xl p-4 sm:p-5 shadow-oat space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p id="selectedDateWeekday" class="text-xs font-semibold text-oat-primary">星期六</p>
+                <h3 id="selectedDateTitle" class="text-lg font-bold text-oat-text">2026 年 12 月 26 日</h3>
+              </div>
+              <button onclick="openEventModal(selectedDate)" class="px-3.5 py-2 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-xs font-medium transition-colors">＋ 新增行程</button>
             </div>
-            <button onclick="openEventModal(selectedDate)" class="px-3.5 py-2 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-xs font-medium transition-colors">
-              ＋ 新增行程
+            <!-- 前往這天的私密日記 -->
+            <button onclick="goToDiaryDate(selectedDate)" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight transition-colors text-xs font-semibold text-oat-text">
+              <span id="calendarSelectedMoodHint" class="flex items-center gap-2">🔐 前往這天的私密日記</span>
+              <span class="text-oat-primary">開啟 →</span>
             </button>
           </div>
 
-          <!-- (a) 時間行程 -->
           <div class="bg-oat-card border border-oat-border rounded-2xl p-4 sm:p-5 shadow-oat">
-            <h4 class="text-sm font-bold text-oat-text mb-3 flex items-center gap-1.5">
-              <span>🕒</span> 時間行程
-            </h4>
+            <h4 class="text-sm font-bold text-oat-text mb-3 flex items-center gap-1.5"><span>🕒</span> 時間行程</h4>
             <div id="calendarDayEvents" class="space-y-2"></div>
           </div>
 
-          <!-- (b) 每日待辦 -->
           <div class="bg-oat-card border border-oat-border rounded-2xl p-4 sm:p-5 shadow-oat">
-            <h4 class="text-sm font-bold text-oat-text mb-3 flex items-center gap-1.5">
-              <span>✅</span> 每日待辦
-            </h4>
+            <h4 class="text-sm font-bold text-oat-text mb-3 flex items-center gap-1.5"><span>✅</span> 每日待辦</h4>
             <form onsubmit="handleQuickAddTodo(event, selectedDate, 'calendarTodoInput')" class="flex gap-2 mb-3">
               <input id="calendarTodoInput" type="text" placeholder="新增這天的待辦..." class="flex-1 bg-oat-bg border border-oat-border rounded-xl px-3 py-2 text-sm text-oat-text placeholder:text-oat-muted/70 focus:outline-none focus:border-oat-primary" />
-              <button type="submit" class="px-3.5 py-2 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-xs font-medium transition-colors shrink-0">
-                新增
-              </button>
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-xs font-medium transition-colors shrink-0">新增</button>
             </form>
             <div id="calendarDayTodos" class="space-y-2"></div>
           </div>
 
-          <!-- (c) 當日隨手記 -->
           <div class="bg-oat-card border border-oat-border rounded-2xl p-4 sm:p-5 shadow-oat">
-            <div class="flex items-center justify-between mb-2.5">
-              <h4 class="text-sm font-bold text-oat-text flex items-center gap-1.5">
-                <span>✍️</span> 當日隨手記
-              </h4>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-sm font-bold text-oat-text flex items-center gap-1.5"><span>✍️</span> 當日隨手記</h4>
               <span id="dailyNoteSavedHint" class="text-[11px] text-oat-muted">自動儲存</span>
             </div>
-            <textarea id="dailyNoteTextarea" rows="4" oninput="handleDailyNoteInput(this.value)" placeholder="記下這天的備忘、會議重點或心情..." class="w-full bg-oat-bg border border-oat-border rounded-xl p-3 text-sm text-oat-text placeholder:text-oat-muted/70 focus:outline-none focus:border-oat-primary resize-y"></textarea>
+            <textarea id="dailyNoteTextarea" rows="3" oninput="handleDailyNoteInput(this.value)" placeholder="記下這天的備忘、會議重點或清單..." class="w-full bg-oat-bg border border-oat-border rounded-xl p-3 text-sm text-oat-text placeholder:text-oat-muted/70 focus:outline-none focus:border-oat-primary resize-y"></textarea>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 待辦箱分頁（不綁日期） -->
+    <!-- ==================== 3. 待辦箱 (Inbox) ==================== -->
     <section id="tab-inbox" class="tab-section hidden space-y-5 max-w-3xl mx-auto">
       <div class="bg-oat-card border border-oat-border rounded-2xl p-5 sm:p-6 shadow-oat">
         <div class="mb-4">
-          <h2 class="text-xl font-bold text-oat-text flex items-center gap-2">
-            <span>📥</span> 待辦箱
-          </h2>
-          <p class="text-sm text-oat-muted mt-1">還沒決定哪天做的雜事都先放這裡，想做時一鍵「排入今天」。</p>
+          <h2 class="text-xl font-bold text-oat-text flex items-center gap-2"><span>📥</span> 待辦箱</h2>
+          <p class="text-sm text-oat-muted mt-1">還沒決定哪天做的雜事都先放這裡，想做時一鍵「排入今天 📅」。</p>
         </div>
-
-        <form onsubmit="handleQuickAddTodo(event, null, 'inboxTodoInput')" class="flex gap-2 mb-5">
+        <form onsubmit="handleQuickAddInbox(event)" class="flex gap-2 mb-5">
           <input id="inboxTodoInput" type="text" placeholder="例如：買日用品、整理手機照片..." class="flex-1 bg-oat-bg border border-oat-border rounded-xl px-4 py-3 text-sm text-oat-text placeholder:text-oat-muted/70 focus:outline-none focus:border-oat-primary" />
-          <button type="submit" class="px-5 py-3 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors shrink-0">
-            放入待辦箱
-          </button>
+          <button type="submit" class="px-5 py-3 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors shrink-0">放入待辦箱</button>
         </form>
-
         <div id="inboxTodosList" class="space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- 4. 獨立筆記本分頁 -->
+    <!-- ==================== 4. 獨立筆記本 (Notes) ==================== -->
     <section id="tab-notes" class="tab-section hidden space-y-5">
-      <!-- 搜尋與新增列 -->
       <div class="bg-oat-card border border-oat-border rounded-2xl p-4 sm:p-5 shadow-oat space-y-4">
         <div class="flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-oat-muted text-sm">🔍</span>
             <input id="noteSearchInput" type="text" oninput="renderNotesTab()" placeholder="搜尋筆記標題、內文或標籤..." class="w-full bg-oat-bg border border-oat-border rounded-xl pl-9 pr-4 py-2.5 text-sm text-oat-text placeholder:text-oat-muted/70 focus:outline-none focus:border-oat-primary" />
           </div>
-          <button onclick="openNoteModal()" class="px-5 py-2.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors shrink-0">
-            ＋ 新增筆記
-          </button>
+          <button onclick="openNoteModal()" class="px-5 py-2.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors shrink-0">＋ 新增筆記</button>
         </div>
-        <!-- 標籤篩選列 -->
         <div id="noteTagsFilter" class="flex flex-wrap gap-2"></div>
       </div>
-
-      <!-- 筆記卡片格網 -->
       <div id="notesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 5. 私密日記 (Diary) ==================== -->
+    <section id="tab-diary" class="tab-section hidden space-y-6">
+
+      <!-- (A) 密碼鎖畫面（首次設定 / 輸入密碼解鎖） -->
+      <div id="diaryLockScreen" class="max-w-md mx-auto my-6 sm:my-12 bg-oat-card border border-oat-border rounded-3xl p-7 sm:p-8 shadow-oat text-center">
+        <div class="w-16 h-16 rounded-2xl bg-oat-primaryLight mx-auto flex items-center justify-center text-3xl mb-4 shadow-sm">🔐</div>
+
+        <!-- 首次設定密碼模式 -->
+        <div id="diarySetupBox" class="hidden space-y-4">
+          <div>
+            <h2 class="text-xl font-bold text-oat-text">設定私密日記密碼</h2>
+            <p class="text-xs text-oat-muted mt-1.5 leading-relaxed">
+              為你的心情日記加上專屬密碼鎖（4～12 字元）。密碼將以 SHA-256 雜湊保存，不儲存明文，並同步至手機與電腦。
+            </p>
+          </div>
+          <form onsubmit="handleSetupDiaryPassword(event)" class="space-y-3 text-left">
+            <input id="setupPass1" type="password" minlength="4" maxlength="12" required placeholder="輸入新密碼（4～12 字元）" class="w-full bg-oat-bg border border-oat-border rounded-xl px-4 py-3 text-sm text-oat-text focus:outline-none focus:border-oat-primary" />
+            <input id="setupPass2" type="password" minlength="4" maxlength="12" required placeholder="再次確認密碼" class="w-full bg-oat-bg border border-oat-border rounded-xl px-4 py-3 text-sm text-oat-text focus:outline-none focus:border-oat-primary" />
+            <p id="setupPassError" class="hidden text-xs text-cat-important font-medium"></p>
+            <button type="submit" class="w-full py-3 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-semibold transition-colors">設定密碼並開啟日記</button>
+          </form>
+        </div>
+
+        <!-- 解鎖輸入密碼模式 -->
+        <div id="diaryUnlockBox" class="hidden space-y-4">
+          <div>
+            <h2 class="text-xl font-bold text-oat-text">私密日記已上鎖</h2>
+            <p class="text-xs text-oat-muted mt-1">輸入你的專屬密碼，檢視情緒曲線與日記內容。</p>
+          </div>
+          <form onsubmit="handleUnlockDiary(event)" class="space-y-3">
+            <input id="unlockPassInput" type="password" required placeholder="請輸入日記密碼" class="w-full bg-oat-bg border border-oat-border rounded-xl px-4 py-3 text-sm text-center tracking-widest text-oat-text focus:outline-none focus:border-oat-primary" />
+            <p id="unlockPassError" class="hidden text-xs text-cat-important font-medium"></p>
+            <button type="submit" class="w-full py-3 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-semibold transition-colors">🔓 解鎖日記</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- (B) 已解鎖的日記主介面 -->
+      <div id="diaryUnlockedView" class="hidden space-y-6">
+        <!-- 頂部控制列：日期切換 + 連續天數 + 鎖定設定 -->
+        <div class="bg-oat-card border border-oat-border rounded-2xl p-4 sm:p-5 shadow-oat flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="shiftDiaryDate(-1)" class="w-9 h-9 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-text flex items-center justify-center transition-colors">‹</button>
+            <input id="diaryDatePicker" type="date" onchange="setDiaryDate(this.value)" class="bg-oat-bg border border-oat-border rounded-xl px-3 py-1.5 text-sm font-bold text-oat-text focus:outline-none focus:border-oat-primary" />
+            <button onclick="shiftDiaryDate(1)" class="w-9 h-9 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-text flex items-center justify-center transition-colors">›</button>
+            <button onclick="setDiaryDate(getTodayStr())" class="px-3 h-9 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-xs font-semibold text-oat-text transition-colors">今天</button>
+            <span id="diaryStreakBadge" class="ml-1 px-3 py-1.5 rounded-full bg-oat-primaryLight/80 text-oat-primaryHover text-xs font-bold">🔥 連續打卡 0 天</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <label class="flex items-center gap-1.5 cursor-pointer text-oat-muted select-none">
+              <input id="autoLockCheckbox" type="checkbox" onchange="toggleDiaryAutoLock(this.checked)" class="oat-checkbox !w-4 !h-4" />
+              <span>切換分頁自動上鎖</span>
+            </label>
+            <button onclick="openChangePasswordModal()" class="px-3 py-1.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-text font-medium transition-colors">🔑 更改密碼</button>
+            <button onclick="lockDiaryNow()" class="px-3 py-1.5 rounded-xl bg-oat-text hover:bg-oat-primary text-oat-card font-medium transition-colors">🔒 立即上鎖</button>
+          </div>
+        </div>
+
+        <!-- 當月情緒曲線圖 (SVG) -->
+        <div class="bg-oat-card border border-oat-border rounded-2xl p-5 shadow-oat">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 id="moodChartTitle" class="text-sm font-bold text-oat-text flex items-center gap-1.5">📈 當月情緒曲線圖</h3>
+              <p class="text-[11px] text-oat-muted">點擊圖上任一分數節點，可直接跳轉回看當天日記</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openTimeMachine(false)" class="px-3 py-1.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-xs font-semibold text-oat-text transition-colors">🎲 隨機抽一篇</button>
+              <button onclick="openTimeMachine(true)" class="px-3 py-1.5 rounded-xl bg-oat-primaryLight hover:bg-oat-primary hover:text-white text-xs font-semibold text-oat-primaryHover transition-colors">✨ 回味高分日常</button>
+            </div>
+          </div>
+          <div id="moodChartContainer" class="w-full overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- 日記編輯主卡（會隨天氣切換漸層與邊框） -->
+        <div id="diaryEditorCard" class="weather-theme-default border-2 rounded-3xl p-5 sm:p-7 shadow-oat transition-all duration-300 space-y-6">
+          <!-- 日期與標題 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-oat-border/70">
+            <div>
+              <p id="diaryEditorWeekday" class="text-xs font-semibold text-oat-primary">星期六</p>
+              <h2 id="diaryEditorDateTitle" class="text-xl sm:text-2xl font-bold text-oat-text">2026 年 12 月 26 日</h2>
+            </div>
+            <span id="diarySavedBadge" class="text-xs px-3 py-1 rounded-full bg-oat-card/80 border border-oat-border text-oat-muted">尚未紀錄</span>
+          </div>
+
+          <!-- 1. 評分 (1~5) + 心情天氣貼紙 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- 1~5 分心情評分 -->
+            <div>
+              <label class="block text-xs font-bold text-oat-muted mb-2.5">今日心情評分（連動月曆 Mood Pixels）</label>
+              <div class="grid grid-cols-5 gap-2" id="diaryScoreGroup"></div>
+            </div>
+            <!-- 心情天氣貼紙 -->
+            <div>
+              <label class="block text-xs font-bold text-oat-muted mb-2.5">心情天氣貼紙（會變換卡片氛圍）</label>
+              <div class="grid grid-cols-5 gap-2" id="diaryWeatherGroup"></div>
+            </div>
+          </div>
+
+          <!-- 2. 一鍵生活碎片標籤 -->
+          <div>
+            <label class="block text-xs font-bold text-oat-muted mb-2.5">一鍵生活碎片標籤（懶得打字時，評分＋點標籤 10 秒打卡）</label>
+            <div class="flex flex-wrap gap-2" id="diaryFragmentTags"></div>
+          </div>
+
+          <!-- 3. 靈感扭蛋機（每日一問） -->
+          <div class="bg-oat-bg/85 border border-oat-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <span id="gachaIcon" class="text-2xl shrink-0">🎰</span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-oat-primary">靈感扭蛋機 · 每日一問</div>
+                <p id="gachaPromptText" class="text-sm font-medium text-oat-text mt-0.5">不知道寫什麼嗎？按右邊抽一題輕鬆的小問題吧！</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="spinGachaPrompt()" class="px-3.5 py-2 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-xs font-semibold text-oat-text transition-colors">🎲 抽一題</button>
+              <button type="button" id="insertPromptBtn" onclick="insertGachaToDiary()" class="hidden px-3.5 py-2 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-xs font-semibold transition-colors">帶入隨筆</button>
+            </div>
+          </div>
+
+          <!-- 4. 今日三格填空 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="bg-oat-card/90 border border-oat-border rounded-2xl p-3.5">
+              <label class="block text-xs font-bold text-oat-text mb-1.5">👍 今日之最</label>
+              <input id="diaryBestInput" type="text" placeholder="今天最開心或有成就感的事..." class="w-full bg-oat-bg border border-oat-border/80 rounded-xl px-3 py-2 text-sm text-oat-text placeholder:text-oat-muted/65 focus:outline-none focus:border-oat-primary" />
+            </div>
+            <div class="bg-oat-card/90 border border-oat-border rounded-2xl p-3.5">
+              <label class="block text-xs font-bold text-oat-text mb-1.5">🍽️ 今日美食</label>
+              <input id="diaryFoodInput" type="text" placeholder="今天吃了什麼好吃的？" class="w-full bg-oat-bg border border-oat-border/80 rounded-xl px-3 py-2 text-sm text-oat-text placeholder:text-oat-muted/65 focus:outline-none focus:border-oat-primary" />
+            </div>
+            <div class="bg-oat-card/90 border border-oat-border rounded-2xl p-3.5">
+              <label class="block text-xs font-bold text-oat-text mb-1.5">💌 給明天的一句話</label>
+              <input id="diaryTomorrowInput" type="text" placeholder="對明天的自己說聲加油..." class="w-full bg-oat-bg border border-oat-border/80 rounded-xl px-3 py-2 text-sm text-oat-text placeholder:text-oat-muted/65 focus:outline-none focus:border-oat-primary" />
+            </div>
+          </div>
+
+          <!-- 5. 自由隨筆區 -->
+          <div>
+            <label class="block text-xs font-bold text-oat-muted mb-2">自由隨筆（選填）</label>
+            <textarea id="diaryFreeText" rows="5" placeholder="想多寫一點今天的想法、秘密或心情都可以放在這裡..." class="w-full bg-oat-card/95 border border-oat-border rounded-2xl p-4 text-sm text-oat-text placeholder:text-oat-muted/65 focus:outline-none focus:border-oat-primary resize-y leading-relaxed"></textarea>
+          </div>
+
+          <!-- 儲存按鈕 -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button type="button" onclick="clearCurrentDiaryEntry()" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-oat-muted hover:text-cat-important hover:bg-cat-important/10 transition-colors">清空這天紀錄</button>
+            <button type="button" onclick="saveCurrentDiary()" class="px-7 py-3 rounded-2xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-bold shadow-oat active:scale-95 transition-all">✨ 儲存日記</button>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <!-- ==================== 手機版底部固定導覽列 ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-oat-card/95 backdrop-blur-md border-t border-oat-border z-30 bottom-nav-safe px-2 pt-2">
-    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto" id="mobileNav">
+  <!-- ==================== 手機版底部固定導覽列（5分頁） ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-oat-card/95 backdrop-blur-md border-t border-oat-border z-30 bottom-nav-safe px-1.5 pt-1.5">
+    <div class="grid grid-cols-5 gap-1 max-w-lg mx-auto" id="mobileNav">
       <button onclick="switchTab('today')" data-tab="today" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
-        <span class="text-xl leading-none mb-1">☀️</span>
-        <span class="text-[11px] font-medium">今日</span>
+        <span class="text-lg leading-none mb-1">☀️</span><span class="text-[10px] font-medium">今日</span>
       </button>
       <button onclick="switchTab('calendar')" data-tab="calendar" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
-        <span class="text-xl leading-none mb-1">📅</span>
-        <span class="text-[11px] font-medium">月曆</span>
+        <span class="text-lg leading-none mb-1">📅</span><span class="text-[10px] font-medium">月曆</span>
       </button>
       <button onclick="switchTab('inbox')" data-tab="inbox" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
-        <span class="text-xl leading-none mb-1">📥</span>
-        <span class="text-[11px] font-medium">待辦箱</span>
-        <span id="mobileInboxBadge" class="hidden absolute top-1 right-4 w-2 h-2 rounded-full bg-cat-important"></span>
+        <span class="text-lg leading-none mb-1">📥</span><span class="text-[10px] font-medium">待辦箱</span>
+        <span id="mobileInboxBadge" class="hidden absolute top-1 right-3 w-2 h-2 rounded-full bg-cat-important"></span>
       </button>
       <button onclick="switchTab('notes')" data-tab="notes" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
-        <span class="text-xl leading-none mb-1">📝</span>
-        <span class="text-[11px] font-medium">筆記本</span>
+        <span class="text-lg leading-none mb-1">📝</span><span class="text-[10px] font-medium">筆記</span>
+      </button>
+      <button onclick="switchTab('diary')" data-tab="diary" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors">
+        <span class="text-lg leading-none mb-1">🔐</span><span class="text-[10px] font-medium">日記</span>
       </button>
     </div>
   </nav>
@@ -440,29 +628,15 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-oat-muted mb-1.5">分類色標</label>
-          <div class="grid grid-cols-4 gap-2" id="eventCategoryGroup">
-            <label class="cursor-pointer">
-              <input type="radio" name="eventCategory" value="work" class="peer hidden" checked />
-              <div class="py-2 rounded-xl border border-oat-border text-center text-xs font-medium text-oat-text peer-checked:bg-cat-work peer-checked:text-white peer-checked:border-cat-work transition-all">工作</div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="eventCategory" value="study" class="peer hidden" />
-              <div class="py-2 rounded-xl border border-oat-border text-center text-xs font-medium text-oat-text peer-checked:bg-cat-study peer-checked:text-white peer-checked:border-cat-study transition-all">讀書</div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="eventCategory" value="life" class="peer hidden" />
-              <div class="py-2 rounded-xl border border-oat-border text-center text-xs font-medium text-oat-text peer-checked:bg-cat-life peer-checked:text-white peer-checked:border-cat-life transition-all">生活</div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="eventCategory" value="important" class="peer hidden" />
-              <div class="py-2 rounded-xl border border-oat-border text-center text-xs font-medium text-oat-text peer-checked:bg-cat-important peer-checked:text-white peer-checked:border-cat-important transition-all">重要</div>
-            </label>
+          <div class="grid grid-cols-4 gap-2">
+            <label class="cursor-pointer"><input type="radio" name="eventCategory" value="work" class="peer hidden" checked /><div class="py-2 rounded-xl border border-oat-border text-center text-xs font-medium text-oat-text peer-checked:bg-cat-work peer-checked:text-white peer-checked:border-cat-work transition-all">工作</div></label>
+            <label class="cursor-pointer"><input type="radio" name="eventCategory" value="study" class="peer hidden" /><div class="py-2 rounded-xl border border-oat-border text-center text-xs font-medium text-oat-text peer-checked:bg-cat-study peer-checked:text-white peer-checked:border-cat-study transition-all">讀書</div></label>
+            <label class="cursor-pointer"><input type="radio" name="eventCategory" value="life" class="peer hidden" /><div class="py-2 rounded-xl border border-oat-border text-center text-xs font-medium text-oat-text peer-checked:bg-cat-life peer-checked:text-white peer-checked:border-cat-life transition-all">生活</div></label>
+            <label class="cursor-pointer"><input type="radio" name="eventCategory" value="important" class="peer hidden" /><div class="py-2 rounded-xl border border-oat-border text-center text-xs font-medium text-oat-text peer-checked:bg-cat-important peer-checked:text-white peer-checked:border-cat-important transition-all">重要</div></label>
           </div>
         </div>
         <div class="flex items-center justify-between pt-3">
-          <button type="button" id="deleteEventBtn" onclick="deleteCurrentEvent()" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold text-cat-important hover:bg-cat-important/10 transition-colors">
-            刪除行程
-          </button>
+          <button type="button" id="deleteEventBtn" onclick="deleteCurrentEvent()" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold text-cat-important hover:bg-cat-important/10 transition-colors">刪除行程</button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" onclick="closeModal('eventModal')" class="px-4 py-2.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-sm font-medium text-oat-text transition-colors">取消</button>
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors">儲存</button>
@@ -478,9 +652,7 @@
       <div class="flex items-center justify-between mb-4">
         <h3 id="noteModalTitle" class="text-lg font-bold text-oat-text">新增筆記</h3>
         <div class="flex items-center gap-2">
-          <button type="button" id="notePinToggleBtn" onclick="toggleNoteModalPin()" class="px-3 py-1.5 rounded-xl bg-oat-secondary text-xs font-medium text-oat-text transition-colors">
-            📌 未釘選
-          </button>
+          <button type="button" id="notePinToggleBtn" onclick="toggleNoteModalPin()" class="px-3 py-1.5 rounded-xl bg-oat-secondary text-xs font-medium text-oat-text transition-colors">📌 未釘選</button>
           <button onclick="closeModal('noteModal')" class="w-8 h-8 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-muted flex items-center justify-center">✕</button>
         </div>
       </div>
@@ -500,9 +672,7 @@
           <textarea id="noteContentInput" rows="7" placeholder="寫下任何想法、清單或備忘..." class="w-full bg-oat-bg border border-oat-border rounded-xl p-3.5 text-sm text-oat-text focus:outline-none focus:border-oat-primary resize-y"></textarea>
         </div>
         <div class="flex items-center justify-between pt-2">
-          <button type="button" id="deleteNoteBtn" onclick="deleteCurrentNote()" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold text-cat-important hover:bg-cat-important/10 transition-colors">
-            刪除筆記
-          </button>
+          <button type="button" id="deleteNoteBtn" onclick="deleteCurrentNote()" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold text-cat-important hover:bg-cat-important/10 transition-colors">刪除筆記</button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" onclick="closeModal('noteModal')" class="px-4 py-2.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-sm font-medium text-oat-text transition-colors">取消</button>
             <button type="submit" class="px-5 py-2.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors">儲存筆記</button>
@@ -512,50 +682,71 @@
     </div>
   </div>
 
+  <!-- ==================== Modal: 隨機時光機回憶卡片 ==================== -->
+  <div id="timeMachineModal" class="hidden fixed inset-0 z-50 bg-oat-text/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-oat-card border border-oat-border rounded-3xl w-full max-w-md p-6 shadow-oatLg space-y-4">
+      <div class="flex items-center justify-between">
+        <span id="tmHeaderBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-oat-primaryLight text-oat-primaryHover">🕰️ 隨機時光機</span>
+        <button onclick="closeModal('timeMachineModal')" class="w-8 h-8 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-muted flex items-center justify-center">✕</button>
+      </div>
+      <div id="tmCardContent" class="space-y-3"></div>
+      <div class="flex items-center justify-between gap-2 pt-3 border-t border-oat-border">
+        <button id="tmRedrawBtn" onclick="openTimeMachine(tmHighScoreMode)" class="px-4 py-2.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-xs font-semibold text-oat-text transition-colors">🎲 再抽一篇</button>
+        <button id="tmJumpBtn" class="px-5 py-2.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-xs font-semibold transition-colors">跳轉至這天 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal: 更改日記密碼 ==================== -->
+  <div id="changePassModal" class="hidden fixed inset-0 z-50 bg-oat-text/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-oat-card border border-oat-border rounded-2xl w-full max-w-sm p-6 shadow-oatLg">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-oat-text">🔑 更改日記密碼</h3>
+        <button onclick="closeModal('changePassModal')" class="w-8 h-8 rounded-xl bg-oat-secondary text-oat-muted flex items-center justify-center">✕</button>
+      </div>
+      <form onsubmit="handleChangeDiaryPassword(event)" class="space-y-3">
+        <input id="oldPassInput" type="password" required placeholder="輸入目前密碼" class="w-full bg-oat-bg border border-oat-border rounded-xl px-3.5 py-2.5 text-sm text-oat-text focus:outline-none focus:border-oat-primary" />
+        <input id="newPass1Input" type="password" minlength="4" maxlength="12" required placeholder="輸入新密碼（4～12 字元）" class="w-full bg-oat-bg border border-oat-border rounded-xl px-3.5 py-2.5 text-sm text-oat-text focus:outline-none focus:border-oat-primary" />
+        <input id="newPass2Input" type="password" minlength="4" maxlength="12" required placeholder="再次確認新密碼" class="w-full bg-oat-bg border border-oat-border rounded-xl px-3.5 py-2.5 text-sm text-oat-text focus:outline-none focus:border-oat-primary" />
+        <p id="changePassError" class="hidden text-xs text-cat-important font-medium"></p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('changePassModal')" class="px-4 py-2 rounded-xl bg-oat-secondary text-xs font-semibold text-oat-text">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-xs font-semibold">確認更改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== Modal: 雲端同步與 JSON 備份 ==================== -->
   <div id="syncModal" class="hidden fixed inset-0 z-50 bg-oat-text/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-oat-card border border-oat-border rounded-2xl w-full max-w-lg p-6 shadow-oatLg max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-oat-text flex items-center gap-2">
-          <span>☁️</span> 雲端同步與本機備份
-        </h3>
+        <h3 class="text-lg font-bold text-oat-text flex items-center gap-2"><span>☁️</span> 雲端同步與本機備份</h3>
         <button onclick="closeModal('syncModal')" class="w-8 h-8 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-muted flex items-center justify-center">✕</button>
       </div>
-
       <p class="text-xs text-oat-muted leading-relaxed mb-4 bg-oat-bg p-3 rounded-xl border border-oat-border">
-        平時資料存在瀏覽器本機確保秒開；填入你的 Google Apps Script 網址與專屬密碼後，修改資料 2 秒會自動備份到雲端，開啟網頁時也會自動檢查並同步最新資料。
+        相容 Google Apps Script 試算表後台。填入 <code>/exec</code> 網址與同步密碼後，所有行程、待辦、筆記、私密日記與密碼鎖雜湊皆會統一封裝同步；修改資料 2 秒自動上傳，開啟網頁自動檢查雲端較新版本。
       </p>
-
       <div class="space-y-3.5">
         <div>
           <label class="block text-xs font-semibold text-oat-muted mb-1">Google Apps Script 網頁應用程式網址（/exec）</label>
           <input id="syncUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-oat-bg border border-oat-border rounded-xl px-3.5 py-2.5 text-sm text-oat-text focus:outline-none focus:border-oat-primary" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-oat-muted mb-1">專屬同步密碼（SECRET_KEY）</label>
-          <input id="syncKeyInput" type="password" placeholder="輸入你設定的同步密碼" class="w-full bg-oat-bg border border-oat-border rounded-xl px-3.5 py-2.5 text-sm text-oat-text focus:outline-none focus:border-oat-primary" />
+          <label class="block text-xs font-semibold text-oat-muted mb-1">專屬同步密碼</label>
+          <input id="syncKeyInput" type="password" placeholder="輸入你在 Apps Script 設定的密碼" class="w-full bg-oat-bg border border-oat-border rounded-xl px-3.5 py-2.5 text-sm text-oat-text focus:outline-none focus:border-oat-primary" />
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-          <button onclick="saveSyncSettingsAndConnect()" class="sm:col-span-3 py-2.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors">
-            儲存並連線同步
-          </button>
-          <button onclick="manualUploadToCloud()" class="sm:col-span-1.5 py-2.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-text text-xs font-semibold transition-colors">
-            ⬆️ 立即上傳至雲端
-          </button>
-          <button onclick="manualPullFromCloud()" class="sm:col-span-2 py-2.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-text text-xs font-semibold transition-colors">
-            ⬇️ 從雲端拉取最新資料
-          </button>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="saveSyncSettingsAndConnect()" class="col-span-2 py-2.5 rounded-xl bg-oat-primary hover:bg-oat-primaryHover text-white text-sm font-medium transition-colors">儲存並連線同步</button>
+          <button onclick="manualUploadToCloud()" class="py-2.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-text text-xs font-semibold transition-colors">⬆️ 立即上傳至雲端</button>
+          <button onclick="manualPullFromCloud()" class="py-2.5 rounded-xl bg-oat-secondary hover:bg-oat-primaryLight text-oat-text text-xs font-semibold transition-colors">⬇️ 從雲端下載最新</button>
         </div>
       </div>
 
-      <!-- 雙重保險：JSON 匯出匯入 -->
       <div class="mt-6 pt-5 border-t border-oat-border">
         <h4 class="text-xs font-bold text-oat-muted uppercase tracking-wider mb-3">本機檔案雙重備份（JSON）</h4>
         <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="exportJsonBackup()" class="py-2.5 px-3 rounded-xl border border-oat-border bg-oat-bg hover:bg-oat-secondary text-xs font-semibold text-oat-text transition-colors">
-            📤 匯出 JSON 備份
-          </button>
+          <button onclick="exportJsonBackup()" class="py-2.5 px-3 rounded-xl border border-oat-border bg-oat-bg hover:bg-oat-secondary text-xs font-semibold text-oat-text transition-colors">📤 匯出 JSON 備份</button>
           <label class="py-2.5 px-3 rounded-xl border border-oat-border bg-oat-bg hover:bg-oat-secondary text-xs font-semibold text-oat-text text-center cursor-pointer transition-colors">
             📥 匯入 JSON 還原
             <input type="file" accept=".json,application/json" onchange="importJsonBackup(event)" class="hidden" />
@@ -566,12 +757,12 @@
   </div>
 
   <!-- ==================== 輕量 Toast 提示 ==================== -->
-  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none max-w-[92vw]"></div>
 
-  <!-- ==================== JavaScript 應用程式邏輯 ==================== -->
+  <!-- ==================== JavaScript 核心邏輯 ==================== -->
   <script>
     // =========================================================================
-    // 常數與狀態管理
+    // 常數與設定
     // =========================================================================
     const STORAGE_KEY = 'oat_calendar_state_v1';
     const SYNC_CONFIG_KEY = 'oat_calendar_sync_v1';
@@ -583,27 +774,104 @@
       important: { label: '重要', color: '#C96A63', bg: 'rgba(201, 106, 99, 0.14)' }
     };
 
+    const MOOD_SCORES = {
+      1: { label: '1分', desc: '低落', color: '#D7DCE2', text: '#4B5563' },
+      2: { label: '2分', desc: '悶悶', color: '#E5D9CC', text: '#5C4D3C' },
+      3: { label: '3分', desc: '平穩', color: '#F3E3C3', text: '#6B532C' },
+      4: { label: '4分', desc: '開心', color: '#EBC89E', text: '#6D471F' },
+      5: { label: '5分', desc: '超棒', color: '#E8A889', text: '#6D331B' }
+    };
+
+    const WEATHERS = [
+      { key: 'sunny',  icon: '☀️', label: '超棒',   theme: 'weather-theme-sunny' },
+      { key: 'partly', icon: '🌤️', label: '小確幸', theme: 'weather-theme-partly' },
+      { key: 'cloudy', icon: '☁️', label: '平淡',   theme: 'weather-theme-cloudy' },
+      { key: 'rainy',  icon: '🌧️', label: '有點累', theme: 'weather-theme-rainy' },
+      { key: 'storm',  icon: '⚡', label: '崩潰',   theme: 'weather-theme-storm' }
+    ];
+
+    const FRAGMENT_TAGS = [
+      '☕ 喝咖啡', '🍜 吃大餐', '💤 睡很飽', '🎬 看劇', '🛍️ 購物',
+      '🏃 運動', '📚 閱讀', '🎵 聽歌', '🐾 療癒時刻', '✨ 小確幸'
+    ];
+
+    const GACHA_PROMPTS = [
+      '今天最讓你微笑的一件小事是什麼？',
+      '今天吃了什麼讓你覺得幸福的食物？',
+      '今天想稱讚自己哪一個小小的地方？',
+      '今天有沒有聽到一首好聽的歌或一句喜歡的話？',
+      '如果幫今天取一個電影標題，你會叫它什麼？',
+      '今天哪一個瞬間讓你覺得「還好我有這麼做」？',
+      '今天最想感謝的人（或事物）是誰？',
+      '今天有什麼事情比你想像中順利？',
+      '此刻身體最想做什麼？伸懶腰、喝熱茶還是早點睡？',
+      '今天有沒有看到什麼可愛的東西或風景？',
+      '如果能把今天的某個煩惱丟進回收桶，你想丟哪一個？',
+      '今天學到了什麼新知識，或發現了什麼小技巧？',
+      '今天花得最值得的一筆小錢是什麼？',
+      '今天最放鬆的 10 分鐘是在做什麼？',
+      '明天最期待發生的一件小事是什麼？',
+      '最近有沒有哪部劇、書或影片讓你印象深刻？',
+      '如果現在有一張任意門機票，今晚你想飛去哪裡？',
+      '今天有沒有哪個念頭讓你突然覺得安心？',
+      '用三個詞形容今天的自己，你會選哪三個？',
+      '今天有沒有人對你展現了小小的善意？',
+      '最近有什麼小習慣讓你覺得生活變舒服了？',
+      '今天的天氣或光線，有沒有哪一刻特別好看？',
+      '如果可以給今天的自己頒發一個獎項，會是什麼獎？',
+      '今天有沒有哪件事讓你覺得「其實這樣也很好」？',
+      '此刻最想對一個月後的自己說什麼？',
+      '今天有沒有完成一件拖了很久的小事？',
+      '今天最喜歡喝的飲料或水溫是什麼？',
+      '今天有沒有哪個瞬間覺得自己正在慢慢變好？',
+      '睡前最想放下的執念是什麼？',
+      '今天過得辛苦了，想給自己一個什麼樣的小獎勵？'
+    ];
+
+    const ENCOURAGEMENTS = [
+      '今天的你也很努力了，好好休息吧 🌙',
+      '把心情記下來，就是送給未來自己的禮物 ✨',
+      '不管今天是晴天還是雨天，都值得被溫柔收藏 🌾',
+      '又完成一天打卡！慢慢累積，生活會越來越亮 ☀️',
+      '謝謝你今天也認真對待自己的感受 ☕',
+      '微小的日常碎片，拼起來就是最棒的故事 📖'
+    ];
+
     const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
+    // =========================================================================
+    // 應用程式狀態
+    // =========================================================================
     let state = {
       updatedAt: Date.now(),
       events: [],
       todos: [],
-      dailyNotes: {},
-      notes: []
+      inbox: [],
+      dayNotes: {},
+      notes: [],
+      diary: {},
+      diaryLockHash: null,
+      diaryAutoLock: false
     };
 
     let syncConfig = { url: '', key: '' };
     let currentTab = 'today';
     let selectedDate = getTodayStr();
     let calendarViewYear = new Date().getFullYear();
-    let calendarViewMonth = new Date().getMonth(); // 0-11
+    let calendarViewMonth = new Date().getMonth();
     let activeNoteTag = 'ALL';
+
+    // 日記專屬暫存狀態
+    let isDiaryUnlocked = false;
+    let diaryDate = getTodayStr();
+    let draftDiary = { score: null, weather: '', tags: [], prompt: '' };
+    let tmHighScoreMode = false;
+
     let syncUploadTimer = null;
     let dailyNoteTimer = null;
 
     // =========================================================================
-    // 日期與工具函式
+    // 工具函式 & SHA-256 雜湊（含純 JS 備援）
     // =========================================================================
     function formatDateStr(dateObj) {
       const y = dateObj.getFullYear();
@@ -612,9 +880,7 @@
       return `${y}-${m}-${d}`;
     }
 
-    function getTodayStr() {
-      return formatDateStr(new Date());
-    }
+    function getTodayStr() { return formatDateStr(new Date()); }
 
     function addDaysToDateStr(dateStr, days) {
       const [y, m, d] = dateStr.split('-').map(Number);
@@ -626,10 +892,7 @@
     function parseDateTitle(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
-      return {
-        full: `${y} 年 ${m} 月 ${d} 日`,
-        weekday: WEEKDAYS[dt.getDay()]
-      };
+      return { full: `${y} 年 ${m} 月 ${d} 日`, weekday: WEEKDAYS[dt.getDay()] };
     }
 
     function generateId(prefix = 'id') {
@@ -638,30 +901,41 @@
 
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function showToast(message) {
+    function showToast(message, duration = 3000) {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      el.className = 'toast-animate bg-oat-text text-oat-card text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-oatLg whitespace-nowrap';
+      el.className = 'toast-animate bg-oat-text text-oat-card text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-oatLg text-center leading-snug';
       el.textContent = message;
       container.innerHTML = '';
       container.appendChild(el);
-      setTimeout(() => {
-        if (el.parentNode) el.remove();
-      }, 2800);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, duration);
+    }
+
+    async function sha256Hex(message) {
+      if (window.crypto && window.crypto.subtle) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // 純 JS 備援（確保非 HTTPS 環境也能正常運作）
+      let h = 0x811c9dc5;
+      for (let i = 0; i < message.length; i++) {
+        h ^= message.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return 'fb_' + (h >>> 0).toString(16).padStart(8, '0');
     }
 
     // =========================================================================
-    // 資料載入、初始示範資料與自動儲存
+    // 資料初始化、相容舊版與儲存
     // =========================================================================
     function createSeedData() {
       const today = getTodayStr();
+      const yest = addDaysToDateStr(today, -1);
       return {
         updatedAt: Date.now(),
         events: [
@@ -670,23 +944,68 @@
         ],
         todos: [
           { id: generateId('td'), date: today, title: '回覆重要訊息與信件', done: false, createdAt: Date.now() },
-          { id: generateId('td'), date: today, title: '喝足 2000ml 溫開水', done: true, createdAt: Date.now() - 1000 },
-          { id: generateId('td'), date: null, title: '買日用品（衛生紙、洗碗精）', done: false, createdAt: Date.now() },
-          { id: generateId('td'), date: null, title: '整理手機相簿與備份照片', done: false, createdAt: Date.now() - 2000 }
+          { id: generateId('td'), date: today, title: '喝足 2000ml 溫開水', done: true, createdAt: Date.now() - 1000 }
         ],
-        dailyNotes: {
-          [today]: '今天開始使用手帳！把待辦和筆記放在一起真的輕鬆很多。'
+        inbox: [
+          { id: generateId('in'), title: '買日用品（衛生紙、洗碗精）', done: false, createdAt: Date.now() },
+          { id: generateId('in'), title: '整理手機相簿與備份照片', done: false, createdAt: Date.now() - 2000 }
+        ],
+        dayNotes: {
+          [today]: '開始使用燕麥手帳！把行事曆、待辦和心情日記放在一起真的很順手。'
         },
         notes: [
           {
             id: generateId('nt'),
-            title: '歡迎使用手帳 🌾',
-            content: '這是一則釘選筆記，會自動顯示在「今日總覽」首頁。\n\n你可以隨時點開編輯或刪除，也可以到右上角設定 Google 試算表雲端同步，讓手機與電腦資料隨時保持一致。',
+            title: '歡迎使用燕麥手帳 🌾',
+            content: '這是一則釘選筆記，會自動顯示在「今日總覽」。\n\n點擊「🔐 私密日記」可以設定專屬密碼鎖，每天評分後，月曆上就會慢慢拼出屬於你的 Mood Pixels 馬賽克色塊畫！',
             tags: ['使用指南', '重要'],
             pinned: true,
             updatedAt: Date.now()
           }
-        ]
+        ],
+        diary: {
+          [yest]: {
+            score: 4,
+            weather: 'partly',
+            tags: ['☕ 喝咖啡', '✨ 小確幸'],
+            prompt: '',
+            best: '準時完成手邊的計畫，心情很輕鬆',
+            food: '熱騰騰的燕麥拿鐵配可頌',
+            tomorrow: '明天也要保持好心情！',
+            freeText: '這是一篇示範日記，解鎖後可以隨時編輯或清空。',
+            updatedAt: Date.now() - 86400000
+          }
+        },
+        diaryLockHash: null,
+        diaryAutoLock: false
+      };
+    }
+
+    function normalizeState(parsed) {
+      const rawTodos = Array.isArray(parsed.todos) ? parsed.todos : [];
+      const migratedInbox = Array.isArray(parsed.inbox) ? parsed.inbox : [];
+      // 相容舊版 date === null 存在 todos 的結構
+      const dailyTodos = [];
+      rawTodos.forEach(t => {
+        if (t.date === null || t.date === undefined) {
+          migratedInbox.push({ id: t.id, title: t.title, done: Boolean(t.done), createdAt: t.createdAt || Date.now() });
+        } else {
+          dailyTodos.push(t);
+        }
+      });
+
+      return {
+        updatedAt: parsed.updatedAt || Date.now(),
+        events: Array.isArray(parsed.events) ? parsed.events : [],
+        todos: dailyTodos,
+        inbox: migratedInbox,
+        dayNotes: (parsed.dayNotes && typeof parsed.dayNotes === 'object')
+          ? parsed.dayNotes
+          : ((parsed.dailyNotes && typeof parsed.dailyNotes === 'object') ? parsed.dailyNotes : {}),
+        notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+        diary: (parsed.diary && typeof parsed.diary === 'object') ? parsed.diary : {},
+        diaryLockHash: parsed.diaryLockHash || null,
+        diaryAutoLock: Boolean(parsed.diaryAutoLock)
       };
     }
 
@@ -694,14 +1013,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          state = {
-            updatedAt: parsed.updatedAt || Date.now(),
-            events: Array.isArray(parsed.events) ? parsed.events : [],
-            todos: Array.isArray(parsed.todos) ? parsed.todos : [],
-            dailyNotes: parsed.dailyNotes && typeof parsed.dailyNotes === 'object' ? parsed.dailyNotes : {},
-            notes: Array.isArray(parsed.notes) ? parsed.notes : []
-          };
+          state = normalizeState(JSON.parse(raw));
         } else {
           state = createSeedData();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -728,7 +1040,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
-        showToast('本機儲存空間不足，請匯出備份');
+        showToast('本機儲存空間不足，請匯出 JSON 備份');
       }
       renderAll();
       if (triggerCloud && syncConfig.url && syncConfig.key) {
@@ -737,13 +1049,21 @@
     }
 
     // =========================================================================
-    // 雲端同步（Google Apps Script）與 JSON 備份
+    // 雲端同步（相容 Google Apps Script 後台）與 JSON 備份
     // =========================================================================
-    function updateSyncStatusUI(text) {
+    function updateSyncStatusUI(text, statusType = 'idle') {
       const d = document.getElementById('desktopSyncStatus');
       const m = document.getElementById('mobileSyncStatus');
+      const dDot = document.getElementById('desktopSyncDot');
+      const mDot = document.getElementById('mobileSyncDot');
       if (d) d.textContent = text;
       if (m) m.textContent = text;
+      const dotColor = statusType === 'ok' ? 'bg-cat-study'
+        : statusType === 'syncing' ? 'bg-cat-life animate-pulse'
+        : statusType === 'error' ? 'bg-cat-important'
+        : 'bg-oat-muted';
+      if (dDot) dDot.className = `w-2 h-2 rounded-full ${dotColor}`;
+      if (mDot) mDot.className = `w-2 h-2 rounded-full ${dotColor}`;
     }
 
     function formatTimeNow() {
@@ -753,10 +1073,8 @@
 
     function scheduleCloudUpload() {
       if (syncUploadTimer) clearTimeout(syncUploadTimer);
-      updateSyncStatusUI('準備上傳中...');
-      syncUploadTimer = setTimeout(() => {
-        uploadToCloud(true);
-      }, 2000);
+      updateSyncStatusUI('準備上傳...', 'syncing');
+      syncUploadTimer = setTimeout(() => { uploadToCloud(true); }, 2000);
     }
 
     async function uploadToCloud(silent = false) {
@@ -764,22 +1082,25 @@
         if (!silent) showToast('請先填寫雲端網址與同步密碼');
         return;
       }
-      updateSyncStatusUI('上傳中...');
+      updateSyncStatusUI('上傳中...', 'syncing');
       try {
         const res = await fetch(syncConfig.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             key: syncConfig.key,
-            data: JSON.stringify(state)
+            data: JSON.stringify(state),
+            updatedAt: state.updatedAt
           })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        updateSyncStatusUI(`已同步 ${formatTimeNow()}`);
+        const result = await res.json().catch(() => ({ ok: true }));
+        if (result && result.ok === false) throw new Error(result.error || '驗證失敗');
+        updateSyncStatusUI(`已同步 ${formatTimeNow()}`, 'ok');
         if (!silent) showToast('已成功上傳至雲端 ☁️');
       } catch (err) {
         console.error('雲端上傳失敗', err);
-        updateSyncStatusUI('同步失敗（已存本機）');
+        updateSyncStatusUI('同步失敗（已存本機）', 'error');
         if (!silent) showToast('雲端上傳失敗，請檢查網址與密碼');
       }
     }
@@ -789,54 +1110,44 @@
         if (!isAutoOnLoad) showToast('請先填寫雲端網址與同步密碼');
         return;
       }
-      updateSyncStatusUI('檢查雲端中...');
+      updateSyncStatusUI('檢查雲端中...', 'syncing');
       try {
         const fetchUrl = `${syncConfig.url}?key=${encodeURIComponent(syncConfig.key)}&t=${Date.now()}`;
         const res = await fetch(fetchUrl);
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
-        let cloudPayload = null;
+        const parsed = await res.json();
+        if (parsed && parsed.ok === false) throw new Error(parsed.error || '密碼錯誤');
 
-        try {
-          const parsed = JSON.parse(text);
-          // 支援直接回傳 state 或 { data: "..." } 格式
-          if (parsed && typeof parsed.data === 'string') {
-            cloudPayload = JSON.parse(parsed.data);
-          } else if (parsed && parsed.data && typeof parsed.data === 'object') {
-            cloudPayload = parsed.data;
-          } else if (parsed && typeof parsed.updatedAt === 'number') {
-            cloudPayload = parsed;
-          }
-        } catch (e) {
-          throw new Error('雲端回傳格式無法解析');
+        let cloudPayload = null;
+        if (parsed && typeof parsed.data === 'string' && parsed.data) {
+          cloudPayload = JSON.parse(parsed.data);
+        } else if (parsed && parsed.data && typeof parsed.data === 'object') {
+          cloudPayload = parsed.data;
+        } else if (parsed && typeof parsed.updatedAt === 'number' && parsed.events) {
+          cloudPayload = parsed;
         }
 
         if (!cloudPayload || typeof cloudPayload !== 'object') {
-          updateSyncStatusUI(`已連線 ${formatTimeNow()}`);
-          if (!isAutoOnLoad) showToast('雲端目前沒有資料');
+          updateSyncStatusUI(`已連線 ${formatTimeNow()}`, 'ok');
+          if (!isAutoOnLoad) showToast('雲端目前尚無資料');
           return;
         }
 
-        const cloudUpdatedAt = cloudPayload.updatedAt || 0;
+        const cloudUpdatedAt = Number(cloudPayload.updatedAt || parsed.updatedAt) || 0;
         if (!isAutoOnLoad || cloudUpdatedAt > (state.updatedAt || 0)) {
-          state = {
-            updatedAt: cloudUpdatedAt || Date.now(),
-            events: Array.isArray(cloudPayload.events) ? cloudPayload.events : [],
-            todos: Array.isArray(cloudPayload.todos) ? cloudPayload.todos : [],
-            dailyNotes: cloudPayload.dailyNotes && typeof cloudPayload.dailyNotes === 'object' ? cloudPayload.dailyNotes : {},
-            notes: Array.isArray(cloudPayload.notes) ? cloudPayload.notes : []
-          };
+          state = normalizeState(cloudPayload);
+          state.updatedAt = cloudUpdatedAt || Date.now();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
-          updateSyncStatusUI(`已同步 ${formatTimeNow()}`);
+          updateSyncStatusUI(`已同步 ${formatTimeNow()}`, 'ok');
           showToast('已從雲端同步最新資料 ☁️');
         } else {
-          updateSyncStatusUI(`已同步 ${formatTimeNow()}`);
+          updateSyncStatusUI(`已同步 ${formatTimeNow()}`, 'ok');
         }
       } catch (err) {
         console.error('雲端拉取失敗', err);
-        updateSyncStatusUI('雲端連線失敗');
-        if (!isAutoOnLoad) showToast('無法從雲端拉取資料，請檢查設定');
+        updateSyncStatusUI('雲端連線失敗', 'error');
+        if (!isAutoOnLoad) showToast('無法從雲端下載，請檢查網址與密碼');
       }
     }
 
@@ -847,12 +1158,11 @@
     }
 
     async function saveSyncSettingsAndConnect() {
-      const url = document.getElementById('syncUrlInput').value.trim();
-      const key = document.getElementById('syncKeyInput').value.trim();
-      syncConfig = { url, key };
+      syncConfig.url = document.getElementById('syncUrlInput').value.trim();
+      syncConfig.key = document.getElementById('syncKeyInput').value.trim();
       localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
-      if (!url || !key) {
-        updateSyncStatusUI('本機模式');
+      if (!syncConfig.url || !syncConfig.key) {
+        updateSyncStatusUI('本機模式', 'idle');
         showToast('已切換回本機模式');
         closeModal('syncModal');
         return;
@@ -880,7 +1190,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `oat-calendar-backup-${getTodayStr()}.json`;
+      a.download = `oat-journal-backup-${getTodayStr()}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -896,13 +1206,8 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed || typeof parsed !== 'object') throw new Error('格式錯誤');
-          state = {
-            updatedAt: Date.now(),
-            events: Array.isArray(parsed.events) ? parsed.events : [],
-            todos: Array.isArray(parsed.todos) ? parsed.todos : [],
-            dailyNotes: parsed.dailyNotes && typeof parsed.dailyNotes === 'object' ? parsed.dailyNotes : {},
-            notes: Array.isArray(parsed.notes) ? parsed.notes : []
-          };
+          state = normalizeState(parsed);
+          isDiaryUnlocked = false;
           persistState(true);
           closeModal('syncModal');
           showToast('已成功還原 JSON 備份 📥');
@@ -918,12 +1223,14 @@
     // 分頁切換與 Modal 控制
     // =========================================================================
     function switchTab(tabName) {
+      if (currentTab === 'diary' && tabName !== 'diary' && state.diaryAutoLock && isDiaryUnlocked) {
+        isDiaryUnlocked = false;
+      }
       currentTab = tabName;
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`tab-${tabName}`);
       if (target) target.classList.remove('hidden');
 
-      // 更新電腦版側欄樣式
       document.querySelectorAll('#desktopNav .nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.className = active
@@ -931,11 +1238,10 @@
           : 'nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium text-oat-muted hover:bg-oat-secondary hover:text-oat-text transition-all';
       });
 
-      // 更新手機版底部導覽列樣式
       document.querySelectorAll('#mobileNav .mobile-nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.className = active
-          ? 'mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl bg-oat-primaryLight/70 text-oat-text transition-colors'
+          ? 'mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl bg-oat-primaryLight/75 text-oat-text transition-colors'
           : 'mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-oat-muted transition-colors';
       });
 
@@ -943,8 +1249,11 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function goToDiaryDate(dateStr) {
+      diaryDate = dateStr || getTodayStr();
+      switchTab('diary');
     }
 
     // =========================================================================
@@ -1011,20 +1320,14 @@
     }
 
     // =========================================================================
-    // 待辦 CRUD、順延明天、排入今天
+    // 每日待辦 & 待辦箱 CRUD
     // =========================================================================
     function handleQuickAddTodo(e, dateStr, inputId) {
       e.preventDefault();
       const input = document.getElementById(inputId);
       const title = input.value.trim();
       if (!title) return;
-      state.todos.unshift({
-        id: generateId('td'),
-        date: dateStr,
-        title,
-        done: false,
-        createdAt: Date.now()
-      });
+      state.todos.unshift({ id: generateId('td'), date: dateStr, title, done: false, createdAt: Date.now() });
       input.value = '';
       persistState(true);
     }
@@ -1044,16 +1347,40 @@
 
     function postponeTodoToTomorrow(id) {
       const td = state.todos.find(t => t.id === id);
-      if (!td || !td.date) return;
+      if (!td) return;
       td.date = addDaysToDateStr(td.date, 1);
       persistState(true);
       showToast('已順延到明天 ⏭️');
     }
 
-    function moveInboxTodoToToday(id) {
-      const td = state.todos.find(t => t.id === id);
-      if (!td) return;
-      td.date = getTodayStr();
+    function handleQuickAddInbox(e) {
+      e.preventDefault();
+      const input = document.getElementById('inboxTodoInput');
+      const title = input.value.trim();
+      if (!title) return;
+      state.inbox.unshift({ id: generateId('in'), title, done: false, createdAt: Date.now() });
+      input.value = '';
+      persistState(true);
+    }
+
+    function toggleInboxItem(id) {
+      const item = state.inbox.find(i => i.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      persistState(true);
+    }
+
+    function deleteInboxItem(id) {
+      state.inbox = state.inbox.filter(i => i.id !== id);
+      persistState(true);
+      showToast('已刪除待辦箱項目');
+    }
+
+    function moveInboxToToday(id) {
+      const idx = state.inbox.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const [item] = state.inbox.splice(idx, 1);
+      state.todos.unshift({ id: generateId('td'), date: getTodayStr(), title: item.title, done: item.done, createdAt: Date.now() });
       persistState(true);
       showToast('已排入今日待辦 📅');
     }
@@ -1066,11 +1393,8 @@
       if (hint) hint.textContent = '儲存中...';
       if (dailyNoteTimer) clearTimeout(dailyNoteTimer);
       dailyNoteTimer = setTimeout(() => {
-        if (value.trim() === '') {
-          delete state.dailyNotes[selectedDate];
-        } else {
-          state.dailyNotes[selectedDate] = value;
-        }
+        if (value.trim() === '') delete state.dayNotes[selectedDate];
+        else state.dayNotes[selectedDate] = value;
         persistState(true);
         if (hint) hint.textContent = '已自動儲存';
       }, 450);
@@ -1132,25 +1456,13 @@
       const pinned = document.getElementById('notePinnedInput').value === 'true';
       if (!title) return;
 
-      const tags = [...new Set(
-        tagsRaw.split(/[\s,，、]+/).map(t => t.trim()).filter(Boolean)
-      )];
-
+      const tags = [...new Set(tagsRaw.split(/[\s,，、]+/).map(t => t.trim()).filter(Boolean))];
       if (id) {
         const idx = state.notes.findIndex(n => n.id === id);
-        if (idx > -1) {
-          state.notes[idx] = { id, title, content, tags, pinned, updatedAt: Date.now() };
-        }
+        if (idx > -1) state.notes[idx] = { id, title, content, tags, pinned, updatedAt: Date.now() };
         showToast('已更新筆記');
       } else {
-        state.notes.unshift({
-          id: generateId('nt'),
-          title,
-          content,
-          tags,
-          pinned,
-          updatedAt: Date.now()
-        });
+        state.notes.unshift({ id: generateId('nt'), title, content, tags, pinned, updatedAt: Date.now() });
         showToast('已新增筆記');
       }
       closeModal('noteModal');
@@ -1176,17 +1488,294 @@
     }
 
     // =========================================================================
-    // 月曆互動控制
+    // 私密日記：密碼鎖、編輯、扭蛋機、時光機、彩蛋
+    // =========================================================================
+    async function handleSetupDiaryPassword(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('setupPass1').value;
+      const p2 = document.getElementById('setupPass2').value;
+      const errEl = document.getElementById('setupPassError');
+      if (p1.length < 4 || p1.length > 12) {
+        errEl.textContent = '密碼長度需為 4～12 字元';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (p1 !== p2) {
+        errEl.textContent = '兩次輸入的密碼不一致';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      state.diaryLockHash = await sha256Hex(p1);
+      isDiaryUnlocked = true;
+      document.getElementById('setupPass1').value = '';
+      document.getElementById('setupPass2').value = '';
+      persistState(true);
+      loadDiaryDateIntoEditor(diaryDate);
+      showToast('已設定專屬日記密碼 🔐');
+    }
+
+    async function handleUnlockDiary(e) {
+      e.preventDefault();
+      const input = document.getElementById('unlockPassInput');
+      const errEl = document.getElementById('unlockPassError');
+      const hashed = await sha256Hex(input.value);
+      if (hashed !== state.diaryLockHash) {
+        errEl.textContent = '密碼不正確，請再試一次';
+        errEl.classList.remove('hidden');
+        input.select();
+        return;
+      }
+      errEl.classList.add('hidden');
+      input.value = '';
+      isDiaryUnlocked = true;
+      loadDiaryDateIntoEditor(diaryDate);
+      renderDiaryTab();
+      showToast('歡迎回到你的秘密空間 🔓');
+    }
+
+    function lockDiaryNow() {
+      isDiaryUnlocked = false;
+      renderDiaryTab();
+      showToast('私密日記已上鎖 🔒');
+    }
+
+    function toggleDiaryAutoLock(checked) {
+      state.diaryAutoLock = checked;
+      persistState(true);
+    }
+
+    function openChangePasswordModal() {
+      document.getElementById('oldPassInput').value = '';
+      document.getElementById('newPass1Input').value = '';
+      document.getElementById('newPass2Input').value = '';
+      document.getElementById('changePassError').classList.add('hidden');
+      document.getElementById('changePassModal').classList.remove('hidden');
+    }
+
+    async function handleChangeDiaryPassword(e) {
+      e.preventDefault();
+      const oldP = document.getElementById('oldPassInput').value;
+      const n1 = document.getElementById('newPass1Input').value;
+      const n2 = document.getElementById('newPass2Input').value;
+      const errEl = document.getElementById('changePassError');
+
+      if ((await sha256Hex(oldP)) !== state.diaryLockHash) {
+        errEl.textContent = '目前密碼不正確';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (n1.length < 4 || n1.length > 12) {
+        errEl.textContent = '新密碼長度需為 4～12 字元';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (n1 !== n2) {
+        errEl.textContent = '兩次輸入的新密碼不一致';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      state.diaryLockHash = await sha256Hex(n1);
+      closeModal('changePassModal');
+      persistState(true);
+      showToast('已成功更改日記密碼 🔑');
+    }
+
+    function hasDiaryContent(entry) {
+      if (!entry) return false;
+      return Boolean(
+        entry.score || entry.weather || (entry.tags && entry.tags.length) ||
+        (entry.best && entry.best.trim()) || (entry.food && entry.food.trim()) ||
+        (entry.tomorrow && entry.tomorrow.trim()) || (entry.freeText && entry.freeText.trim())
+      );
+    }
+
+    function calculateDiaryStreak() {
+      let streak = 0;
+      let cursor = getTodayStr();
+      if (!hasDiaryContent(state.diary[cursor])) {
+        cursor = addDaysToDateStr(cursor, -1);
+      }
+      while (hasDiaryContent(state.diary[cursor])) {
+        streak++;
+        cursor = addDaysToDateStr(cursor, -1);
+      }
+      return streak;
+    }
+
+    function setDiaryDate(dateStr) {
+      if (!dateStr) return;
+      diaryDate = dateStr;
+      loadDiaryDateIntoEditor(diaryDate);
+      renderDiaryTab();
+    }
+
+    function shiftDiaryDate(delta) {
+      setDiaryDate(addDaysToDateStr(diaryDate, delta));
+    }
+
+    function loadDiaryDateIntoEditor(dateStr) {
+      const entry = state.diary[dateStr] || {};
+      draftDiary = {
+        score: entry.score || null,
+        weather: entry.weather || '',
+        tags: Array.isArray(entry.tags) ? [...entry.tags] : [],
+        prompt: entry.prompt || ''
+      };
+      document.getElementById('diaryBestInput').value = entry.best || '';
+      document.getElementById('diaryFoodInput').value = entry.food || '';
+      document.getElementById('diaryTomorrowInput').value = entry.tomorrow || '';
+      document.getElementById('diaryFreeText').value = entry.freeText || '';
+      if (draftDiary.prompt) {
+        document.getElementById('gachaPromptText').textContent = draftDiary.prompt;
+        document.getElementById('insertPromptBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('gachaPromptText').textContent = '不知道寫什麼嗎？按右邊抽一題輕鬆的小問題吧！';
+        document.getElementById('insertPromptBtn').classList.add('hidden');
+      }
+    }
+
+    function selectDraftScore(score) {
+      draftDiary.score = draftDiary.score === score ? null : score;
+      renderDiaryEditorControls();
+    }
+
+    function selectDraftWeather(weatherKey) {
+      draftDiary.weather = draftDiary.weather === weatherKey ? '' : weatherKey;
+      renderDiaryEditorControls();
+    }
+
+    function toggleDraftTag(tag) {
+      const idx = draftDiary.tags.indexOf(tag);
+      if (idx > -1) draftDiary.tags.splice(idx, 1);
+      else draftDiary.tags.push(tag);
+      renderDiaryEditorControls();
+    }
+
+    function spinGachaPrompt() {
+      const icon = document.getElementById('gachaIcon');
+      icon.classList.remove('gacha-shaking');
+      void icon.offsetWidth;
+      icon.classList.add('gacha-shaking');
+
+      const randomPrompt = GACHA_PROMPTS[Math.floor(Math.random() * GACHA_PROMPTS.length)];
+      draftDiary.prompt = randomPrompt;
+      document.getElementById('gachaPromptText').textContent = randomPrompt;
+      document.getElementById('insertPromptBtn').classList.remove('hidden');
+    }
+
+    function insertGachaToDiary() {
+      if (!draftDiary.prompt) return;
+      const ta = document.getElementById('diaryFreeText');
+      const prefix = ta.value.trim() ? ta.value.trim() + '\n\n' : '';
+      ta.value = `${prefix}【每日一問】${draftDiary.prompt}\n→ `;
+      ta.focus();
+    }
+
+    function triggerSaveEasterEgg(streak) {
+      const symbols = ['✨', '🌾', '☀️', '💛', '🌸'];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'sparkle-particle';
+        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        p.style.left = `${Math.random() * 96 + 2}vw`;
+        p.style.fontSize = `${14 + Math.random() * 12}px`;
+        p.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
+        p.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3600);
+      }
+      const msg = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+      showToast(`🔥 連續打卡 ${streak} 天！${msg}`, 4200);
+    }
+
+    function saveCurrentDiary() {
+      const entry = {
+        score: draftDiary.score,
+        weather: draftDiary.weather,
+        tags: [...draftDiary.tags],
+        prompt: draftDiary.prompt,
+        best: document.getElementById('diaryBestInput').value.trim(),
+        food: document.getElementById('diaryFoodInput').value.trim(),
+        tomorrow: document.getElementById('diaryTomorrowInput').value.trim(),
+        freeText: document.getElementById('diaryFreeText').value.trim(),
+        updatedAt: Date.now()
+      };
+
+      if (!hasDiaryContent(entry)) {
+        delete state.diary[diaryDate];
+        persistState(true);
+        showToast('已清除空白紀錄');
+        return;
+      }
+
+      state.diary[diaryDate] = entry;
+      persistState(true);
+      const streak = calculateDiaryStreak();
+      triggerSaveEasterEgg(streak);
+    }
+
+    function clearCurrentDiaryEntry() {
+      delete state.diary[diaryDate];
+      loadDiaryDateIntoEditor(diaryDate);
+      persistState(true);
+      showToast('已清空這天的日記紀錄');
+    }
+
+    function openTimeMachine(highScoreOnly) {
+      tmHighScoreMode = highScoreOnly;
+      const keys = Object.keys(state.diary).filter(k => {
+        const d = state.diary[k];
+        if (!hasDiaryContent(d)) return false;
+        if (highScoreOnly) return (d.score || 0) >= 4;
+        return true;
+      });
+
+      if (keys.length === 0) {
+        showToast(highScoreOnly ? '還沒有 4～5 分的高分日記，快去記錄吧 ✨' : '目前還沒有過去的日記可以抽取喔 🎲');
+        return;
+      }
+
+      const pickKey = keys[Math.floor(Math.random() * keys.length)];
+      const entry = state.diary[pickKey];
+      const info = parseDateTitle(pickKey);
+      const scoreInfo = entry.score ? MOOD_SCORES[entry.score] : null;
+      const weatherInfo = WEATHERS.find(w => w.key === entry.weather);
+
+      document.getElementById('tmHeaderBadge').textContent = highScoreOnly ? '✨ 回味高分日常' : '🎲 隨機時光機';
+      document.getElementById('tmCardContent').innerHTML = `
+        <div class="p-4 rounded-2xl border border-oat-border bg-oat-bg/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold text-oat-primary">${info.weekday}</div>
+              <div class="text-base font-bold text-oat-text">${info.full}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${weatherInfo ? `<span class="text-xl">${weatherInfo.icon}</span>` : ''}
+              ${scoreInfo ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background:${scoreInfo.color};color:${scoreInfo.text}">${scoreInfo.label}</span>` : ''}
+            </div>
+          </div>
+          ${entry.tags && entry.tags.length ? `<div class="flex flex-wrap gap-1.5">${entry.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-lg bg-oat-card border border-oat-border text-oat-muted">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+          ${entry.best ? `<div class="text-xs text-oat-text"><span class="font-bold">👍 今日之最：</span>${escapeHtml(entry.best)}</div>` : ''}
+          ${entry.food ? `<div class="text-xs text-oat-text"><span class="font-bold">🍽️ 今日美食：</span>${escapeHtml(entry.food)}</div>` : ''}
+          ${entry.tomorrow ? `<div class="text-xs text-oat-text"><span class="font-bold">💌 給明天：</span>${escapeHtml(entry.tomorrow)}</div>` : ''}
+          ${entry.freeText ? `<p class="text-xs text-oat-muted whitespace-pre-line leading-relaxed pt-2 border-t border-oat-border/60 line-clamp-5">${escapeHtml(entry.freeText)}</p>` : ''}
+        </div>
+      `;
+      document.getElementById('tmJumpBtn').onclick = () => {
+        closeModal('timeMachineModal');
+        setDiaryDate(pickKey);
+      };
+      document.getElementById('timeMachineModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 月曆切換控制
     // =========================================================================
     function changeMonth(delta) {
       calendarViewMonth += delta;
-      if (calendarViewMonth > 11) {
-        calendarViewMonth = 0;
-        calendarViewYear++;
-      } else if (calendarViewMonth < 0) {
-        calendarViewMonth = 11;
-        calendarViewYear--;
-      }
+      if (calendarViewMonth > 11) { calendarViewMonth = 0; calendarViewYear++; }
+      else if (calendarViewMonth < 0) { calendarViewMonth = 11; calendarViewYear--; }
       renderCalendarTab();
     }
 
@@ -1209,43 +1798,23 @@
     function renderEventCardHtml(ev) {
       const cat = CATEGORIES[ev.category] || CATEGORIES.work;
       return `
-        <div onclick="openEventModal('${ev.date}', '${ev.id}')" class="group flex items-center gap-3 p-3 rounded-xl bg-oat-bg/70 hover:bg-oat-secondary border border-oat-border/70 cursor-pointer transition-colors">
+        <div onclick="openEventModal('${ev.date}', '${ev.id}')" class="flex items-center gap-3 p-3 rounded-xl bg-oat-bg/75 hover:bg-oat-secondary border border-oat-border/70 cursor-pointer transition-colors">
           <span class="w-1.5 h-8 rounded-full shrink-0" style="background-color: ${cat.color}"></span>
           <div class="text-xs font-bold text-oat-muted w-11 shrink-0">${escapeHtml(ev.time)}</div>
-          <div class="flex-1 min-w-0">
-            <div class="text-sm font-medium text-oat-text truncate">${escapeHtml(ev.title)}</div>
-          </div>
-          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg shrink-0" style="color: ${cat.color}; background-color: ${cat.bg}">
-            ${cat.label}
-          </span>
+          <div class="flex-1 min-w-0 text-sm font-medium text-oat-text truncate">${escapeHtml(ev.title)}</div>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg shrink-0" style="color: ${cat.color}; background-color: ${cat.bg}">${cat.label}</span>
         </div>
       `;
     }
 
-    function renderTodoItemHtml(td, mode = 'daily') {
+    function renderTodoItemHtml(td) {
       const doneClass = td.done ? 'line-through text-oat-muted' : 'text-oat-text';
-      let actionBtn = '';
-      if (!td.done && mode === 'daily') {
-        actionBtn = `
-          <button onclick="postponeTodoToTomorrow('${td.id}')" title="順延到明天" class="px-2.5 py-1 rounded-lg bg-oat-secondary hover:bg-oat-primaryLight text-[11px] font-medium text-oat-text transition-colors shrink-0">
-            順延明天 ⏭️
-          </button>
-        `;
-      } else if (!td.done && mode === 'inbox') {
-        actionBtn = `
-          <button onclick="moveInboxTodoToToday('${td.id}')" title="排入今天" class="px-2.5 py-1 rounded-lg bg-oat-primaryLight/80 hover:bg-oat-primary hover:text-white text-[11px] font-semibold text-oat-primaryHover transition-colors shrink-0">
-            排入今天 📅
-          </button>
-        `;
-      }
       return `
-        <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-oat-bg/60 border border-oat-border/60 hover:border-oat-border transition-colors">
+        <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-oat-bg/65 border border-oat-border/60 hover:border-oat-border transition-colors">
           <input type="checkbox" class="oat-checkbox" ${td.done ? 'checked' : ''} onchange="toggleTodo('${td.id}')" />
           <span class="flex-1 text-sm ${doneClass} break-words">${escapeHtml(td.title)}</span>
-          ${actionBtn}
-          <button onclick="deleteTodo('${td.id}')" title="刪除" class="w-7 h-7 rounded-lg text-oat-muted hover:text-cat-important hover:bg-cat-important/10 flex items-center justify-center text-xs transition-colors shrink-0">
-            ✕
-          </button>
+          ${!td.done ? `<button onclick="postponeTodoToTomorrow('${td.id}')" class="px-2.5 py-1 rounded-lg bg-oat-secondary hover:bg-oat-primaryLight text-[11px] font-medium text-oat-text transition-colors shrink-0">順延明天 ⏭️</button>` : ''}
+          <button onclick="deleteTodo('${td.id}')" class="w-7 h-7 rounded-lg text-oat-muted hover:text-cat-important hover:bg-cat-important/10 flex items-center justify-center text-xs transition-colors shrink-0">✕</button>
         </div>
       `;
     }
@@ -1256,32 +1825,52 @@
       document.getElementById('todayWeekday').textContent = info.weekday;
       document.getElementById('todayDateTitle').textContent = info.full;
 
-      const todayEvents = state.events
-        .filter(e => e.date === today)
-        .sort((a, b) => a.time.localeCompare(b.time));
-      const todayTodos = state.todos
-        .filter(t => t.date === today)
-        .sort((a, b) => Number(a.done) - Number(b.done));
+      const todayEvents = state.events.filter(e => e.date === today).sort((a, b) => a.time.localeCompare(b.time));
+      const todayTodos = state.todos.filter(t => t.date === today).sort((a, b) => Number(a.done) - Number(b.done));
+      const doneCount = todayTodos.filter(t => t.done).length;
+      const pct = todayTodos.length ? Math.round((doneCount / todayTodos.length) * 100) : 0;
 
       document.getElementById('todayEventCount').textContent = todayEvents.length;
-      document.getElementById('todayTodoPendingCount').textContent = todayTodos.filter(t => !t.done).length;
+      document.getElementById('todayTodoPendingCount').textContent = todayTodos.length - doneCount;
+      document.getElementById('todayProgressText').textContent = `${doneCount} / ${todayTodos.length} (${pct}%)`;
+      document.getElementById('todayProgressBar').style.width = `${pct}%`;
 
-      // 渲染今日行程
-      const evContainer = document.getElementById('todayEventsList');
-      evContainer.innerHTML = todayEvents.length
+      // 今日心情小卡（僅顯示分數與天氣，不外洩內文）
+      const todayDiary = state.diary[today];
+      const moodBody = document.getElementById('todayMoodCardBody');
+      if (todayDiary && (todayDiary.score || todayDiary.weather)) {
+        const s = todayDiary.score ? MOOD_SCORES[todayDiary.score] : null;
+        const w = WEATHERS.find(x => x.key === todayDiary.weather);
+        moodBody.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 border border-black/5" style="background:${s ? s.color : '#EFE8DC'}">
+            ${w ? w.icon : '✨'}
+          </div>
+          <div>
+            <div class="text-sm font-bold text-oat-text">${s ? `${s.label} · ${s.desc}` : '今日已打卡'}</div>
+            <div class="text-xs text-oat-muted mt-0.5">${w ? `心情天氣：${w.label}` : '點擊檢視或補充日記'}</div>
+          </div>
+        `;
+      } else {
+        moodBody.innerHTML = `
+          <div class="w-12 h-12 rounded-2xl bg-oat-secondary flex items-center justify-center text-xl shrink-0">🌤️</div>
+          <div>
+            <div class="text-sm font-bold text-oat-text">今天還沒記錄心情</div>
+            <div class="text-xs text-oat-muted mt-0.5">花 10 秒評分＋選天氣打卡吧</div>
+          </div>
+        `;
+      }
+      document.getElementById('todayStreakMini').textContent = `🔥 連續 ${calculateDiaryStreak()} 天`;
+
+      document.getElementById('todayEventsList').innerHTML = todayEvents.length
         ? todayEvents.map(renderEventCardHtml).join('')
         : '<div class="text-center py-8 text-sm text-oat-muted">今天還沒有安排時間行程 ☕</div>';
 
-      // 渲染今日待辦
-      const tdContainer = document.getElementById('todayTodosList');
-      tdContainer.innerHTML = todayTodos.length
-        ? todayTodos.map(t => renderTodoItemHtml(t, 'daily')).join('')
+      document.getElementById('todayTodosList').innerHTML = todayTodos.length
+        ? todayTodos.map(renderTodoItemHtml).join('')
         : '<div class="text-center py-6 text-sm text-oat-muted">今天的待辦都清空囉！</div>';
 
-      // 渲染釘選筆記
       const pinnedNotes = state.notes.filter(n => n.pinned);
-      const pinContainer = document.getElementById('todayPinnedNotes');
-      pinContainer.innerHTML = pinnedNotes.length
+      document.getElementById('todayPinnedNotes').innerHTML = pinnedNotes.length
         ? pinnedNotes.map(n => `
           <div onclick="openNoteModal('${n.id}')" class="p-4 rounded-xl bg-oat-bg/80 hover:bg-oat-secondary border border-oat-border cursor-pointer transition-colors flex flex-col justify-between">
             <div>
@@ -1291,11 +1880,7 @@
               </div>
               <p class="text-xs text-oat-muted line-clamp-3 whitespace-pre-line leading-relaxed">${escapeHtml(n.content)}</p>
             </div>
-            ${n.tags && n.tags.length ? `
-              <div class="flex flex-wrap gap-1 mt-3">
-                ${n.tags.map(tag => `<span class="text-[10px] px-2 py-0.5 rounded-md bg-oat-card border border-oat-border text-oat-muted">#${escapeHtml(tag)}</span>`).join('')}
-              </div>
-            ` : ''}
+            ${n.tags && n.tags.length ? `<div class="flex flex-wrap gap-1 mt-3">${n.tags.map(tag => `<span class="text-[10px] px-2 py-0.5 rounded-md bg-oat-card border border-oat-border text-oat-muted">#${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
           </div>
         `).join('')
         : '<div class="col-span-full text-center py-6 text-sm text-oat-muted">目前沒有釘選筆記，可在筆記本中點擊 📌 釘選重要備忘。</div>';
@@ -1303,161 +1888,303 @@
 
     function renderCalendarTab() {
       document.getElementById('calendarMonthTitle').textContent = `${calendarViewYear} 年 ${calendarViewMonth + 1} 月`;
-
       const firstDay = new Date(calendarViewYear, calendarViewMonth, 1).getDay();
       const daysInMonth = new Date(calendarViewYear, calendarViewMonth + 1, 0).getDate();
       const todayStr = getTodayStr();
-      const grid = document.getElementById('calendarGrid');
       let html = '';
 
-      // 前置空白格
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="h-14 sm:h-16"></div>`;
-      }
+      for (let i = 0; i < firstDay; i++) html += `<div class="h-16 sm:h-[72px]"></div>`;
 
-      // 當月每日格子
       for (let d = 1; d <= daysInMonth; d++) {
         const dateStr = `${calendarViewYear}-${String(calendarViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const isToday = dateStr === todayStr;
         const isSelected = dateStr === selectedDate;
+        const diaryEntry = state.diary[dateStr];
+        const moodColor = diaryEntry && diaryEntry.score ? MOOD_SCORES[diaryEntry.score].color : null;
+        const weatherObj = diaryEntry && diaryEntry.weather ? WEATHERS.find(w => w.key === diaryEntry.weather) : null;
 
-        // 收集該日圓點
         const dayEvents = state.events.filter(e => e.date === dateStr);
         const hasTodo = state.todos.some(t => t.date === dateStr && !t.done);
-        const hasNote = Boolean(state.dailyNotes[dateStr] && state.dailyNotes[dateStr].trim());
+        const hasNote = Boolean(state.dayNotes[dateStr] && state.dayNotes[dateStr].trim());
 
         const dots = [];
-        const uniqueCats = [...new Set(dayEvents.map(e => e.category))];
-        uniqueCats.slice(0, 3).forEach(catKey => {
+        [...new Set(dayEvents.map(e => e.category))].slice(0, 3).forEach(catKey => {
           const c = CATEGORIES[catKey] || CATEGORIES.work;
-          dots.push(`<span class="w-1.5 h-1.5 rounded-full" style="background-color: ${c.color}"></span>`);
+          dots.push(`<span class="w-1.5 h-1.5 rounded-full" style="background-color:${c.color}"></span>`);
         });
         if (hasTodo) dots.push(`<span class="w-1.5 h-1.5 rounded-full bg-oat-primary"></span>`);
         if (hasNote) dots.push(`<span class="w-1.5 h-1.5 rounded-full bg-oat-noteDot"></span>`);
 
-        const cellClass = isSelected
-          ? 'bg-oat-primary text-white shadow-sm'
-          : isToday
-            ? 'bg-oat-primaryLight text-oat-text font-bold ring-1 ring-oat-primary/40'
-            : 'bg-oat-bg/50 hover:bg-oat-secondary text-oat-text';
+        const bgStyle = moodColor ? `background-color: ${moodColor};` : '';
+        const borderRing = isSelected
+          ? 'ring-2 ring-oat-primary shadow-sm scale-[1.02]'
+          : isToday ? 'ring-1 ring-oat-primary/60 font-bold' : 'border border-oat-border/60';
+        const baseBg = moodColor ? '' : (isToday ? 'bg-oat-primaryLight/70' : 'bg-oat-bg/60 hover:bg-oat-secondary');
 
         html += `
-          <button onclick="selectCalendarDate('${dateStr}')" class="h-14 sm:h-16 rounded-xl flex flex-col items-center justify-between py-2 px-1 transition-all ${cellClass}">
-            <span class="text-xs sm:text-sm font-medium leading-none">${d}</span>
-            <div class="flex items-center justify-center gap-0.5 flex-wrap max-w-full">
-              ${isSelected ? dots.map(dot => dot.replace(/style="[^"]*"|bg-[^\s"]+/g, 'bg-white/90')).join('') : dots.join('')}
+          <button onclick="selectCalendarDate('${dateStr}')" style="${bgStyle}" class="relative h-16 sm:h-[72px] rounded-xl flex flex-col items-center justify-between py-1.5 px-1 transition-all ${baseBg} ${borderRing}">
+            <div class="w-full flex items-start justify-between px-1">
+              <span class="text-xs sm:text-sm font-semibold text-oat-text leading-none">${d}</span>
+              ${weatherObj ? `<span class="text-[11px] sm:text-xs leading-none">${weatherObj.icon}</span>` : ''}
+            </div>
+            <div class="flex items-center justify-center gap-0.5 flex-wrap max-w-full pb-0.5">
+              ${dots.join('')}
             </div>
           </button>
         `;
       }
-      grid.innerHTML = html;
+      document.getElementById('calendarGrid').innerHTML = html;
 
-      // 渲染右側選取日期的專屬畫面
+      // 右側選取日期詳情
       const info = parseDateTitle(selectedDate);
       document.getElementById('selectedDateWeekday').textContent = info.weekday;
       document.getElementById('selectedDateTitle').textContent = info.full;
 
-      const dayEvents = state.events
-        .filter(e => e.date === selectedDate)
-        .sort((a, b) => a.time.localeCompare(b.time));
+      const selDiary = state.diary[selectedDate];
+      const moodHint = document.getElementById('calendarSelectedMoodHint');
+      if (selDiary && (selDiary.score || selDiary.weather)) {
+        const s = selDiary.score ? MOOD_SCORES[selDiary.score] : null;
+        const w = WEATHERS.find(x => x.key === selDiary.weather);
+        moodHint.innerHTML = `${w ? w.icon : '🔐'} 這天的心情：${s ? `${s.label}（${s.desc}）` : '已打卡'} · 前往私密日記`;
+      } else {
+        moodHint.innerHTML = `🔐 前往這天的私密日記`;
+      }
+
+      const dayEvents = state.events.filter(e => e.date === selectedDate).sort((a, b) => a.time.localeCompare(b.time));
       document.getElementById('calendarDayEvents').innerHTML = dayEvents.length
         ? dayEvents.map(renderEventCardHtml).join('')
         : '<div class="text-center py-4 text-xs text-oat-muted">這天沒有時間行程</div>';
 
-      const dayTodos = state.todos
-        .filter(t => t.date === selectedDate)
-        .sort((a, b) => Number(a.done) - Number(b.done));
+      const dayTodos = state.todos.filter(t => t.date === selectedDate).sort((a, b) => Number(a.done) - Number(b.done));
       document.getElementById('calendarDayTodos').innerHTML = dayTodos.length
-        ? dayTodos.map(t => renderTodoItemHtml(t, 'daily')).join('')
+        ? dayTodos.map(renderTodoItemHtml).join('')
         : '<div class="text-center py-3 text-xs text-oat-muted">這天沒有待辦事項</div>';
 
       const textarea = document.getElementById('dailyNoteTextarea');
       if (document.activeElement !== textarea) {
-        textarea.value = state.dailyNotes[selectedDate] || '';
+        textarea.value = state.dayNotes[selectedDate] || '';
       }
     }
 
     function renderInboxTab() {
-      const inboxTodos = state.todos
-        .filter(t => t.date === null)
-        .sort((a, b) => Number(a.done) - Number(b.done));
-      const pendingCount = inboxTodos.filter(t => !t.done).length;
-
-      // 更新導覽列徽章
+      const sorted = [...state.inbox].sort((a, b) => Number(a.done) - Number(b.done));
+      const pending = sorted.filter(i => !i.done).length;
       const dBadge = document.getElementById('desktopInboxBadge');
       const mBadge = document.getElementById('mobileInboxBadge');
-      if (pendingCount > 0) {
-        dBadge.textContent = pendingCount;
-        dBadge.classList.remove('hidden');
-        mBadge.classList.remove('hidden');
+      if (pending > 0) {
+        dBadge.textContent = pending; dBadge.classList.remove('hidden'); mBadge.classList.remove('hidden');
       } else {
-        dBadge.classList.add('hidden');
-        mBadge.classList.add('hidden');
+        dBadge.classList.add('hidden'); mBadge.classList.add('hidden');
       }
 
-      const container = document.getElementById('inboxTodosList');
-      container.innerHTML = inboxTodos.length
-        ? inboxTodos.map(t => renderTodoItemHtml(t, 'inbox')).join('')
+      document.getElementById('inboxTodosList').innerHTML = sorted.length
+        ? sorted.map(item => `
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-oat-bg/65 border border-oat-border/60 hover:border-oat-border transition-colors">
+            <input type="checkbox" class="oat-checkbox" ${item.done ? 'checked' : ''} onchange="toggleInboxItem('${item.id}')" />
+            <span class="flex-1 text-sm ${item.done ? 'line-through text-oat-muted' : 'text-oat-text'} break-words">${escapeHtml(item.title)}</span>
+            ${!item.done ? `<button onclick="moveInboxToToday('${item.id}')" class="px-2.5 py-1 rounded-lg bg-oat-primaryLight/80 hover:bg-oat-primary hover:text-white text-[11px] font-semibold text-oat-primaryHover transition-colors shrink-0">排入今天 📅</button>` : ''}
+            <button onclick="deleteInboxItem('${item.id}')" class="w-7 h-7 rounded-lg text-oat-muted hover:text-cat-important hover:bg-cat-important/10 flex items-center justify-center text-xs transition-colors shrink-0">✕</button>
+          </div>
+        `).join('')
         : '<div class="text-center py-10 text-sm text-oat-muted">待辦箱空空的，真清爽 🌿</div>';
     }
 
     function renderNotesTab() {
       const query = (document.getElementById('noteSearchInput')?.value || '').trim().toLowerCase();
-
-      // 彙整所有標籤
       const allTags = [...new Set(state.notes.flatMap(n => n.tags || []))];
-      if (activeNoteTag !== 'ALL' && !allTags.includes(activeNoteTag)) {
-        activeNoteTag = 'ALL';
-      }
+      if (activeNoteTag !== 'ALL' && !allTags.includes(activeNoteTag)) activeNoteTag = 'ALL';
 
-      const tagsContainer = document.getElementById('noteTagsFilter');
       const tagButtons = [
         `<button onclick="setNoteTagFilter('ALL')" class="px-3 py-1 rounded-full text-xs font-medium transition-colors ${activeNoteTag === 'ALL' ? 'bg-oat-primary text-white' : 'bg-oat-secondary text-oat-muted hover:text-oat-text'}">全部</button>`
       ];
       allTags.forEach(tag => {
-        const active = activeNoteTag === tag;
-        tagButtons.push(
-          `<button onclick="setNoteTagFilter('${escapeHtml(tag)}')" class="px-3 py-1 rounded-full text-xs font-medium transition-colors ${active ? 'bg-oat-primary text-white' : 'bg-oat-secondary text-oat-muted hover:text-oat-text'}">#${escapeHtml(tag)}</button>`
-        );
+        tagButtons.push(`<button onclick="setNoteTagFilter('${escapeHtml(tag)}')" class="px-3 py-1 rounded-full text-xs font-medium transition-colors ${activeNoteTag === tag ? 'bg-oat-primary text-white' : 'bg-oat-secondary text-oat-muted hover:text-oat-text'}">#${escapeHtml(tag)}</button>`);
       });
-      tagsContainer.innerHTML = tagButtons.join('');
+      document.getElementById('noteTagsFilter').innerHTML = tagButtons.join('');
 
-      // 篩選筆記
       const filtered = state.notes
         .filter(n => {
           if (activeNoteTag !== 'ALL' && !(n.tags || []).includes(activeNoteTag)) return false;
           if (!query) return true;
-          const hay = `${n.title} ${n.content} ${(n.tags || []).join(' ')}`.toLowerCase();
-          return hay.includes(query);
+          return `${n.title} ${n.content} ${(n.tags || []).join(' ')}`.toLowerCase().includes(query);
         })
         .sort((a, b) => Number(b.pinned) - Number(a.pinned) || (b.updatedAt || 0) - (a.updatedAt || 0));
 
-      const grid = document.getElementById('notesGrid');
-      grid.innerHTML = filtered.length
+      document.getElementById('notesGrid').innerHTML = filtered.length
         ? filtered.map(n => `
           <div onclick="openNoteModal('${n.id}')" class="bg-oat-card border border-oat-border hover:border-oat-primary/60 rounded-2xl p-5 shadow-oat cursor-pointer transition-all flex flex-col justify-between min-h-[156px]">
             <div>
               <div class="flex items-start justify-between gap-2 mb-2">
                 <h3 class="text-base font-bold text-oat-text line-clamp-1">${escapeHtml(n.title)}</h3>
-                <button onclick="toggleNotePinQuick(event, '${n.id}')" title="${n.pinned ? '取消釘選' : '釘選至首頁'}" class="w-7 h-7 rounded-lg flex items-center justify-center text-sm transition-colors ${n.pinned ? 'bg-oat-primaryLight text-oat-primaryHover' : 'text-oat-muted/50 hover:bg-oat-secondary hover:text-oat-text'}">
-                  📌
-                </button>
+                <button onclick="toggleNotePinQuick(event, '${n.id}')" class="w-7 h-7 rounded-lg flex items-center justify-center text-sm transition-colors ${n.pinned ? 'bg-oat-primaryLight text-oat-primaryHover' : 'text-oat-muted/50 hover:bg-oat-secondary hover:text-oat-text'}">📌</button>
               </div>
               <p class="text-sm text-oat-muted whitespace-pre-line line-clamp-4 leading-relaxed">${escapeHtml(n.content)}</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 mt-4 pt-3 border-t border-oat-border/60">
-              ${(n.tags || []).length
-                ? n.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-oat-secondary text-oat-muted">#${escapeHtml(t)}</span>`).join('')
-                : '<span class="text-[11px] text-oat-muted/60">無標籤</span>'}
+              ${(n.tags || []).length ? n.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-oat-secondary text-oat-muted">#${escapeHtml(t)}</span>`).join('') : '<span class="text-[11px] text-oat-muted/60">無標籤</span>'}
             </div>
           </div>
         `).join('')
         : '<div class="col-span-full text-center py-12 text-sm text-oat-muted bg-oat-card border border-oat-border rounded-2xl">找不到符合條件的筆記 📝</div>';
     }
 
-    function setNoteTagFilter(tag) {
-      activeNoteTag = tag;
-      renderNotesTab();
+    function setNoteTagFilter(tag) { activeNoteTag = tag; renderNotesTab(); }
+
+    // =========================================================================
+    // 私密日記渲染（含 SVG 當月情緒曲線圖）
+    // =========================================================================
+    function renderDiaryTab() {
+      const lockBadge = document.getElementById('desktopDiaryLockBadge');
+      if (lockBadge) lockBadge.textContent = isDiaryUnlocked ? '🔓' : '🔒';
+
+      const lockScreen = document.getElementById('diaryLockScreen');
+      const unlockedView = document.getElementById('diaryUnlockedView');
+
+      if (!state.diaryLockHash) {
+        lockScreen.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+        document.getElementById('diarySetupBox').classList.remove('hidden');
+        document.getElementById('diaryUnlockBox').classList.add('hidden');
+        return;
+      }
+
+      if (!isDiaryUnlocked) {
+        lockScreen.classList.remove('hidden');
+        unlockedView.classList.add('hidden');
+        document.getElementById('diarySetupBox').classList.add('hidden');
+        document.getElementById('diaryUnlockBox').classList.remove('hidden');
+        return;
+      }
+
+      lockScreen.classList.add('hidden');
+      unlockedView.classList.remove('hidden');
+
+      document.getElementById('diaryDatePicker').value = diaryDate;
+      document.getElementById('autoLockCheckbox').checked = state.diaryAutoLock;
+      document.getElementById('diaryStreakBadge').textContent = `🔥 連續打卡 ${calculateDiaryStreak()} 天`;
+
+      const info = parseDateTitle(diaryDate);
+      document.getElementById('diaryEditorWeekday').textContent = info.weekday;
+      document.getElementById('diaryEditorDateTitle').textContent = info.full;
+
+      const existing = state.diary[diaryDate];
+      document.getElementById('diarySavedBadge').textContent = hasDiaryContent(existing) ? '✅ 已紀錄' : '尚未紀錄';
+
+      renderDiaryEditorControls();
+      renderMoodLineChart();
+    }
+
+    function renderDiaryEditorControls() {
+      // 更新卡片天氣氛圍漸層
+      const card = document.getElementById('diaryEditorCard');
+      const weatherObj = WEATHERS.find(w => w.key === draftDiary.weather);
+      const themeClass = weatherObj ? weatherObj.theme : 'weather-theme-default';
+      card.className = `${themeClass} border-2 rounded-3xl p-5 sm:p-7 shadow-oat transition-all duration-300 space-y-6`;
+
+      // 1~5 分評分按鈕
+      document.getElementById('diaryScoreGroup').innerHTML = [1, 2, 3, 4, 5].map(s => {
+        const m = MOOD_SCORES[s];
+        const active = draftDiary.score === s;
+        return `
+          <button type="button" onclick="selectDraftScore(${s})" style="background:${active ? m.color : '#FFFDF9'}; color:${active ? m.text : '#3D3127'}"
+            class="py-2.5 px-1 rounded-2xl border-2 ${active ? 'border-oat-primary scale-[1.03] shadow-sm font-bold' : 'border-oat-border hover:border-oat-primary/50'} transition-all flex flex-col items-center">
+            <span class="text-sm leading-none">${s}</span>
+            <span class="text-[10px] mt-1 opacity-80">${m.desc}</span>
+          </button>
+        `;
+      }).join('');
+
+      // 天氣貼紙按鈕
+      document.getElementById('diaryWeatherGroup').innerHTML = WEATHERS.map(w => {
+        const active = draftDiary.weather === w.key;
+        return `
+          <button type="button" onclick="selectDraftWeather('${w.key}')"
+            class="py-2 px-1 rounded-2xl border-2 ${active ? 'bg-oat-primaryLight border-oat-primary scale-[1.03] shadow-sm font-bold' : 'bg-oat-card border-oat-border hover:border-oat-primary/50'} transition-all flex flex-col items-center">
+            <span class="text-lg leading-none">${w.icon}</span>
+            <span class="text-[10px] mt-1 text-oat-text">${w.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      // 生活碎片標籤
+      document.getElementById('diaryFragmentTags').innerHTML = FRAGMENT_TAGS.map(tag => {
+        const active = draftDiary.tags.includes(tag);
+        return `
+          <button type="button" onclick="toggleDraftTag('${tag}')"
+            class="px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${active ? 'bg-oat-primary text-white border-oat-primary shadow-sm' : 'bg-oat-card text-oat-text border-oat-border hover:bg-oat-secondary'}">
+            ${tag}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMoodLineChart() {
+      const [y, m] = diaryDate.split('-').map(Number);
+      const daysInMonth = new Date(y, m, 0).getDate();
+      document.getElementById('moodChartTitle').textContent = `📈 ${y} 年 ${m} 月情緒曲線圖`;
+
+      const points = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const entry = state.diary[ds];
+        if (entry && entry.score) {
+          const w = WEATHERS.find(x => x.key === entry.weather);
+          points.push({ day: d, dateStr: ds, score: entry.score, color: MOOD_SCORES[entry.score].color, icon: w ? w.icon : '' });
+        }
+      }
+
+      const container = document.getElementById('moodChartContainer');
+      if (points.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-oat-muted bg-oat-bg/60 rounded-2xl border border-dashed border-oat-border">這個月還沒有心情評分紀錄，快在下方打分畫出第一筆曲線吧 🌤️</div>`;
+        return;
+      }
+
+      const W = 680, H = 180, padL = 34, padR = 20, padT = 26, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const getX = (day) => padL + ((day - 1) / Math.max(daysInMonth - 1, 1)) * plotW;
+      const getY = (score) => padT + ((5 - score) / 4) * plotH;
+
+      const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${getX(p.day).toFixed(1)} ${getY(p.score).toFixed(1)}`).join(' ');
+      const areaPath = points.length > 1
+        ? `${linePath} L ${getX(points[points.length - 1].day).toFixed(1)} ${(padT + plotH).toFixed(1)} L ${getX(points[0].day).toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+        : '';
+
+      const gridLines = [1, 2, 3, 4, 5].map(s => {
+        const yy = getY(s).toFixed(1);
+        return `
+          <line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#E7DDD0" stroke-dasharray="3 3" stroke-width="1" />
+          <text x="${padL - 10}" y="${Number(yy) + 4}" text-anchor="end" font-size="10" fill="#8A7C6E">${s}分</text>
+        `;
+      }).join('');
+
+      const nodes = points.map(p => {
+        const cx = getX(p.day).toFixed(1);
+        const cy = getY(p.score).toFixed(1);
+        const isCurrent = p.dateStr === diaryDate;
+        return `
+          <g onclick="setDiaryDate('${p.dateStr}')" class="cursor-pointer">
+            <circle cx="${cx}" cy="${cy}" r="${isCurrent ? 9 : 6.5}" fill="${p.color}" stroke="${isCurrent ? '#8C6A4A' : '#FFFDF9'}" stroke-width="${isCurrent ? 2.5 : 2}" />
+            ${p.icon ? `<text x="${cx}" y="${Number(cy) - 12}" text-anchor="middle" font-size="12">${p.icon}</text>` : ''}
+            <text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" font-weight="${isCurrent ? '700' : '400'}" fill="${isCurrent ? '#8C6A4A' : '#8A7C6E'}">${p.day}日</text>
+          </g>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[520px] h-auto select-none">
+          <defs>
+            <linearGradient id="moodAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E8A889" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#F6F1EA" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${areaPath ? `<path d="${areaPath}" fill="url(#moodAreaGrad)" />` : ''}
+          ${points.length > 1 ? `<path d="${linePath}" fill="none" stroke="#8C6A4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${nodes}
+        </svg>
+      `;
     }
 
     function renderAll() {
@@ -1465,19 +2192,21 @@
       renderCalendarTab();
       renderInboxTab();
       renderNotesTab();
+      renderDiaryTab();
     }
 
     // =========================================================================
-    // 應用程式初始化
+    // 啟動初始化
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadLocalData();
+      loadDiaryDateIntoEditor(diaryDate);
       switchTab('today');
 
       if (syncConfig.url && syncConfig.key) {
         pullFromCloud(true);
       } else {
-        updateSyncStatusUI('本機模式');
+        updateSyncStatusUI('本機模式', 'idle');
       }
     });
   </script>
