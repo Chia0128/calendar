@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>燕麥手帳 · 個人行事曆</title>
+  <title>手帳 · 個人行事曆</title>
   <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 載入 Noto Sans TC 與 Inter 字體 -->
@@ -48,7 +48,7 @@
   </script>
 
   <style>
-    /* 基礎燕麥手帳樣式與滾動條美化 */
+    /* 基礎手帳樣式與滾動條美化 */
     body {
       background-color: #F6F2EB;
       color: #3D342B;
@@ -129,7 +129,7 @@
         🌾
       </div>
       <div>
-        <h1 class="text-lg font-bold tracking-tight text-oat-text">燕麥手帳</h1>
+        <h1 class="text-lg font-bold tracking-tight text-oat-text">手帳</h1>
         <p class="text-xs text-oat-muted">個人行事曆 · 待辦 · 筆記</p>
       </div>
     </div>
@@ -176,7 +176,7 @@
   <header class="md:hidden sticky top-0 z-20 bg-oat-bg/90 backdrop-blur-md border-b border-oat-border/80 px-4 py-3 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
       <div class="w-8 h-8 rounded-xl bg-oat-primaryLight flex items-center justify-center text-base">🌾</div>
-      <span class="font-bold text-base text-oat-text tracking-tight">燕麥手帳</span>
+      <span class="font-bold text-base text-oat-text tracking-tight">手帳</span>
     </div>
     <button onclick="openSyncModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-oat-card border border-oat-border text-xs font-medium text-oat-text shadow-sm active:scale-95 transition-transform">
       <span>☁️</span>
@@ -675,12 +675,12 @@
           { id: generateId('td'), date: null, title: '整理手機相簿與備份照片', done: false, createdAt: Date.now() - 2000 }
         ],
         dailyNotes: {
-          [today]: '今天開始使用燕麥手帳！把待辦和筆記放在一起真的輕鬆很多。'
+          [today]: '今天開始使用手帳！把待辦和筆記放在一起真的輕鬆很多。'
         },
         notes: [
           {
             id: generateId('nt'),
-            title: '歡迎使用燕麥手帳 🌾',
+            title: '歡迎使用手帳 🌾',
             content: '這是一則釘選筆記，會自動顯示在「今日總覽」首頁。\n\n你可以隨時點開編輯或刪除，也可以到右上角設定 Google 試算表雲端同步，讓手機與電腦資料隨時保持一致。',
             tags: ['使用指南', '重要'],
             pinned: true,
