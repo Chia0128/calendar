@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>手帳 · 行事曆與心情日記</title>
+  <title>手帳</title>
   <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 載入 Noto Sans TC 與 Inter 字體 -->
@@ -327,7 +327,7 @@
 
           <!-- 1～5 分色階圖例 -->
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-3 py-2 rounded-xl bg-oat-bg border border-oat-border/70 text-[11px] text-oat-muted">
-            <span class="font-semibold text-oat-text">心情色階</span>
+            <span class="font-semibold text-oat-text">心情</span>
             <div class="flex items-center gap-2.5 flex-wrap">
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm border border-black/5" style="background:#D7DCE2"></span>1分</span>
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm border border-black/5" style="background:#E5D9CC"></span>2分</span>
@@ -523,19 +523,19 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <!-- 1~5 分心情評分 -->
             <div>
-              <label class="block text-xs font-bold text-oat-muted mb-2.5">今日心情評分（連動月曆 Mood Pixels）</label>
+              <label class="block text-xs font-bold text-oat-muted mb-2.5">今日心情評分</label>
               <div class="grid grid-cols-5 gap-2" id="diaryScoreGroup"></div>
             </div>
             <!-- 心情天氣貼紙 -->
             <div>
-              <label class="block text-xs font-bold text-oat-muted mb-2.5">心情天氣貼紙（會變換卡片氛圍）</label>
+              <label class="block text-xs font-bold text-oat-muted mb-2.5">心情天氣</label>
               <div class="grid grid-cols-5 gap-2" id="diaryWeatherGroup"></div>
             </div>
           </div>
 
           <!-- 2. 一鍵生活碎片標籤 -->
           <div>
-            <label class="block text-xs font-bold text-oat-muted mb-2.5">一鍵生活碎片標籤（懶得打字時，評分＋點標籤 10 秒打卡）</label>
+            <label class="block text-xs font-bold text-oat-muted mb-2.5">懶人標籤（懶得打字的時候可以用ㄏㄏ）</label>
             <div class="flex flex-wrap gap-2" id="diaryFragmentTags"></div>
           </div>
 
@@ -572,7 +572,7 @@
 
           <!-- 5. 自由隨筆區 -->
           <div>
-            <label class="block text-xs font-bold text-oat-muted mb-2">自由隨筆（選填）</label>
+            <label class="block text-xs font-bold text-oat-muted mb-2">日記</label>
             <textarea id="diaryFreeText" rows="5" placeholder="想多寫一點今天的想法、秘密或心情都可以放在這裡..." class="w-full bg-oat-card/95 border border-oat-border rounded-2xl p-4 text-sm text-oat-text placeholder:text-oat-muted/65 focus:outline-none focus:border-oat-primary resize-y leading-relaxed"></textarea>
           </div>
 
@@ -797,7 +797,7 @@
     ];
 
     const FRAGMENT_TAGS = [
-      '☕ 喝咖啡', '🍜 吃大餐', '💤 睡很飽', '🎬 看劇', '🛍️ 購物',
+      '☕ 喝飲料', '🍜 吃大餐', '💤 睡很飽', '🎬 看劇', '🛍️ 購物',
       '🏃 運動', '📚 閱讀', '🎵 聽歌', '🐾 療癒時刻', '✨ 小確幸'
     ];
 
@@ -973,7 +973,7 @@
           [yest]: {
             score: 4,
             weather: 'partly',
-            tags: ['☕ 喝咖啡', '✨ 小確幸'],
+            tags: ['☕ 喝飲料', '✨ 小確幸'],
             prompt: '',
             best: '準時完成手邊的計畫，心情很輕鬆',
             food: '熱騰騰的燕麥拿鐵配可頌',
@@ -1861,7 +1861,7 @@
           <div class="w-12 h-12 rounded-2xl bg-oat-secondary flex items-center justify-center text-xl shrink-0">🌤️</div>
           <div>
             <div class="text-sm font-bold text-oat-text">今天還沒記錄心情</div>
-            <div class="text-xs text-oat-muted mt-0.5">花 10 秒評分＋選天氣打卡吧</div>
+            <div class="text-xs text-oat-muted mt-0.5">趕快去打卡</div>
           </div>
         `;
       }
@@ -2218,4 +2218,3 @@
   </script>
 </body>
 </html>
-目前顯示的是「index.html」。
